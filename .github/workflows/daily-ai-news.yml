@@ -77,33 +77,57 @@ jobs:
           PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
           SITE_URL: "https://ai.130724.xyz"
         run: |
+          - name: Send Bark & PushPlus notifications
+        env:
+          BARK_URL: ${{ secrets.BARK_URL }}
+          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
+          SITE_URL: "https://ai.130724.xyz"
+        run: |
           TODAY=$(TZ=Asia/Shanghai date +%Y-%m-%d)
           export TITLE="AI日报 (${TODAY})"
-          LINK="${SITE_URL}/${TODAY}.html"
-          SUMMARY=$(head -n 6 raw_news.txt | tr '\n' ' ' | cut -c 1-120)
+          export LINK="${SITE_URL}/${TODAY}.html"
+          export SUMMARY=$(head -n 6 raw_news.txt | tr '\n' ' ' | cut -c 1-120)
           export CONTENT="今日 AI 资讯已更新：<br>${SUMMARY}...<br><br><a href=\"${LINK}\">点击阅读完整日报</a>"
 
-          # 推送到你的 iPhone Bark
-          if [ -n "$BARK_URL" ]; then
-            curl -sG "${BARK_URL%/}/${TITLE}/${SUMMARY}" --data-urlencode "url=${LINK}" > /dev/null || true
-          fi
-
-          # 推送到朋友的微信 PushPlus（POST JSON 接口）
-          if [ -n "$PUSHPLUS_TOKEN" ]; then
-            python3 - << 'EOF' || true
+          python3 - << 'EOF'
           import json, os, urllib.request
-          data = json.dumps({
-              "token": os.environ["PUSHPLUS_TOKEN"],
-              "title": os.environ["TITLE"],
-              "content": os.environ["CONTENT"],
-              "template": "html"
-          }).encode("utf-8")
-          req = urllib.request.Request(
-              "https://www.pushplus.plus/send",
-              data=data,
-              headers={"Content-Type": "application/json"},
-              method="POST"
-          )
-          urllib.request.urlopen(req, timeout=15)
+
+          bark_url = os.environ.get("BARK_URL", "").strip().rstrip("/")
+          if bark_url:
+              # 从 https://api.day.app/your_key 提取 base 和 device_key
+              base_url, _, device_key = bark_url.rpartition("/")
+              payload = json.dumps({
+                  "device_key": device_key,
+                  "title": os.environ["TITLE"],
+                  "body": os.environ["SUMMARY"] or "点击查看今日 AI 资讯",
+                  "url": os.environ["LINK"],
+                  "group": "AI日报"
+              }).encode("utf-8")
+              req = urllib.request.Request(
+                  f"{base_url}/push",
+                  data=payload,
+                  headers={"Content-Type": "application/json; charset=utf-8"},
+                  method="POST"
+              )
+              with urllib.request.urlopen(req, timeout=15) as resp:
+                  print("Bark response:", resp.read().decode("utf-8"))
+          else:
+              print("BARK_URL is empty, skipped.")
+
+          pushplus_token = os.environ.get("PUSHPLUS_TOKEN", "").strip()
+          if pushplus_token:
+              data = json.dumps({
+                  "token": pushplus_token,
+                  "title": os.environ["TITLE"],
+                  "content": os.environ["CONTENT"],
+                  "template": "html"
+              }).encode("utf-8")
+              req = urllib.request.Request(
+                  "https://www.pushplus.plus/send",
+                  data=data,
+                  headers={"Content-Type": "application/json"},
+                  method="POST"
+              )
+              with urllib.request.urlopen(req, timeout=15) as resp:
+                  print("PushPlus response:", resp.read().decode("utf-8"))
           EOF
-          fi
