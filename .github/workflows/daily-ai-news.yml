@@ -22,14 +22,10 @@ jobs:
           SITE_URL: "https://ai.130724.xyz" # 改成你实际绑定的子域名
         run: |
           mkdir -p public
-          TODAY=$(TZ=Asia/Shanghai date +%Y-%m-%d)
-
-          # 拉取 Google Doc 纯文本
           curl -sSL "https://docs.google.com/document/d/${GDOC_ID}/export?format=txt" -o raw_news.txt
 
-          # 生成极简移动端友好 HTML（避免引入外部构建依赖）
           python3 - << 'EOF'
-          import html, os, datetime
+          import html, os
 
           today = os.popen("TZ=Asia/Shanghai date +%Y-%m-%d").read().strip()
           with open("raw_news.txt", "r", encoding="utf-8-sig") as f:
@@ -82,9 +78,10 @@ jobs:
           SITE_URL: "https://ai.130724.xyz"
         run: |
           TODAY=$(TZ=Asia/Shanghai date +%Y-%m-%d)
-          TITLE="AI日报 (${TODAY})"
+          export TITLE="AI日报 (${TODAY})"
           LINK="${SITE_URL}/${TODAY}.html"
           SUMMARY=$(head -n 6 raw_news.txt | tr '\n' ' ' | cut -c 1-120)
+          export CONTENT="今日 AI 资讯已更新：<br>${SUMMARY}...<br><br><a href=\"${LINK}\">点击阅读完整日报</a>"
 
           # 推送到你的 iPhone Bark
           if [ -n "$BARK_URL" ]; then
@@ -93,8 +90,7 @@ jobs:
 
           # 推送到朋友的微信 PushPlus（POST JSON 接口）
           if [ -n "$PUSHPLUS_TOKEN" ]; then
-            CONTENT="今日 AI 资讯已更新：<br>${SUMMARY}...<br><br><a href=\"${LINK}\">点击阅读完整日报</a>"
-            python3 -c '
+            python3 - << 'EOF' || true
           import json, os, urllib.request
           data = json.dumps({
               "token": os.environ["PUSHPLUS_TOKEN"],
@@ -109,11 +105,5 @@ jobs:
               method="POST"
           )
           urllib.request.urlopen(req, timeout=15)
-          ' || true
+          EOF
           fi
-        env:
-          BARK_URL: ${{ secrets.BARK_URL }}
-          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
-          SITE_URL: "https://ai.130724.xyz"
-          TITLE: "AI日报"
-          CONTENT: "今日 AI 资讯已更新"
