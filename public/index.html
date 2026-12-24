@@ -7,7 +7,7 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <meta property="og:title" content="AI 开发者日报（2026-12-24）">
-  <meta property="og:description" content="Google Antigravity Mobile (Android / iOS) / ChatGPT for Financial Services（基于 GPT-6.3 Astra） / n8n-io/nod">
+  <meta property="og:description" content="Pi Roam（Earendil 开源 Alpha） / skills.sh 伪造 Agent Skills 投毒警报 / ChatGPT dot（macOS 桌面端更新）">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://ai.130724.xyz/2026-12-24.html">
   <title>AI 开发者日报（2026-12-24）</title>
@@ -50,6 +50,7 @@
   .tag-tool { background: #dbeafe; color: #1e40af; }
   .tag-oss { background: #dcfce7; color: #166534; }
   .tag-model { background: #f3e8ff; color: #6b21a8; }
+  .tag-agent { background: #ffedd5; color: #9a3412; }
   .tag-default { background: #e5e7eb; color: #374151; }
   .card-title { font-size: 1.05rem; margin: 0; line-height: 1.4; }
   .detail { margin: 6px 0; color: var(--sub); font-size: 0.94rem; word-break: break-word; }
@@ -77,65 +78,73 @@
   <div class="container">
     <header>
       <h1>AI 开发者日报（2026-12-24）</h1>
-      <div class="meta">聚焦 AI 工具、开源项目与模型更新 · 共 7 条精选</div>
+      <div class="meta">聚焦 AI 工具、开源项目与模型更新 · 共 8 条精选</div>
     </header>
-    <nav class="filters"><button class="filter-btn active" data-filter="all">全部</button><button class="filter-btn" data-filter="AI 工具">AI 工具</button><button class="filter-btn" data-filter="开源项目">开源项目</button><button class="filter-btn" data-filter="模型更新">模型更新</button></nav>
+    <nav class="filters"><button class="filter-btn active" data-filter="all">全部</button><button class="filter-btn" data-filter="Agent 架构">Agent 架构</button><button class="filter-btn" data-filter="AI 工具">AI 工具</button><button class="filter-btn" data-filter="开源项目">开源项目</button><button class="filter-btn" data-filter="模型更新">模型更新</button></nav>
     <main id="list">
-    <article class="card" data-tag="AI 工具">
+    <article class="card" data-tag="Agent 架构">
       <div class="card-head">
-        <span class="badge tag-tool">AI 工具</span>
-        <h2 class="card-title">Google Antigravity Mobile (Android / iOS)</h2>
+        <span class="badge tag-agent">Agent 架构</span>
+        <h2 class="card-title">Pi Roam（Earendil 开源 Alpha）</h2>
       </div>
-      <p class="detail"><strong>发生了什么：</strong>推出原生移动端应用，支持远程操控与云端托管 Agent。</p><p class="detail"><strong>为什么值得看：</strong>离开电脑也能在手机审查代码 diff、批复终端命令并接收阻塞通知，多端协作不断档。</p>
-      <div class="card-foot"><a class="source-btn" href="https://antigravity.google/blog/antigravity-mobile/" target="_blank" rel="noopener">原文链接 ↗</a></div>
+      <p class="detail"><strong>发生了什么：</strong>基于 Pi Durable 与 Chord 的开源多人协作 Agent 应用框架。</p><p class="detail"><strong>为什么值得看：</strong>示范了如何将检查点恢复、并发会话与插件权限解耦；自建 Agent 时需注意其 Alpha 版尚无沙盒隔离，勿直接暴露敏感宿主机权限。</p>
+      <div class="card-foot"><a class="source-btn" href="https://pi.dev/roam" target="_blank" rel="noopener">原文链接 ↗</a></div>
+    </article>
+    <article class="card" data-tag="Agent 架构">
+      <div class="card-head">
+        <span class="badge tag-agent">Agent 架构</span>
+        <h2 class="card-title">skills.sh 伪造 Agent Skills 投毒警报</h2>
+      </div>
+      <p class="detail"><strong>发生了什么：</strong>逾 9,000 个伪造 Skill 刷榜，针对主流 Coding Agent 投毒。</p><p class="detail"><strong>为什么值得看：</strong>警示自建个人或 Coding Agent 时切忌盲目自动加载外部 Skill 或插件，务必加入来源校验、最小权限沙盒与人工确认机制。</p>
+      <div class="card-foot"><a class="source-btn" href="https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html" target="_blank" rel="noopener">原文链接 ↗</a></div>
     </article>
     <article class="card" data-tag="AI 工具">
       <div class="card-head">
         <span class="badge tag-tool">AI 工具</span>
-        <h2 class="card-title">ChatGPT for Financial Services（基于 GPT-6.3 Astra）</h2>
+        <h2 class="card-title">ChatGPT dot（macOS 桌面端更新）</h2>
       </div>
-      <p class="detail"><strong>发生了什么：</strong>内置财务数据筛选器与邮件对比功能，直连多家金融数据源。</p><p class="detail"><strong>为什么值得看：</strong>可直接在收件箱转发财报或条款草案做差异对比，并带原文引注，减少人工核对耗时。</p>
-      <div class="card-foot"><a class="source-btn" href="https://help.openai.com/en/articles/20001517-chatgpt-for-financial-services" target="_blank" rel="noopener">原文链接 ↗</a></div>
+      <p class="detail"><strong>发生了什么：</strong>支持本地跟随会议转录，自动生成纪要与待办并存入 Space。</p><p class="detail"><strong>为什么值得看：</strong>无需拉机器人进会即可记录讨论与行动项，适合开发评审与跨团队同步，减少会后手动整理耗时。</p>
+      <div class="card-foot"><a class="source-btn" href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes" target="_blank" rel="noopener">原文链接 ↗</a></div>
     </article>
     <article class="card" data-tag="开源项目">
       <div class="card-head">
         <span class="badge tag-oss">开源项目</span>
-        <h2 class="card-title">n8n-io/nod</h2>
+        <h2 class="card-title">OpenEvals Local LLM Leaderboard</h2>
       </div>
-      <p class="detail"><strong>发生了什么：</strong>n8n 团队开源带独立 Linux 桌面与浏览器的个人 AI Agent。</p><p class="detail"><strong>为什么值得看：</strong>采用 Vault 机制隔离密码与支付卡信息，模型不可见明文，适合本地安全部署自动化任务。</p>
-      <div class="card-foot"><a class="source-btn" href="https://github.com/n8n-io/nod" target="_blank" rel="noopener">原文链接 ↗</a></div>
+      <p class="detail"><strong>发生了什么：</strong>Hugging Face 上线本地大模型排行榜，已收录 59 组量化实测。</p><p class="detail"><strong>为什么值得看：</strong>聚焦本地部署量化权重在 Agent 与编码任务上的真实表现，帮 Python/Node 开发者快速按显存选型。</p>
+      <div class="card-foot"><a class="source-btn" href="https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard" target="_blank" rel="noopener">原文链接 ↗</a></div>
     </article>
     <article class="card" data-tag="开源项目">
       <div class="card-head">
         <span class="badge tag-oss">开源项目</span>
-        <h2 class="card-title">Inferrax（Rust + Metal 4.1 推理引擎）</h2>
+        <h2 class="card-title">npm 伪造 AI 编程 CLI 投毒警示（Corgea 披露）</h2>
       </div>
-      <p class="detail"><strong>发生了什么：</strong>开源 Apple Silicon 引擎，23 GiB 显存跑 95B MoE。</p><p class="detail"><strong>为什么值得看：</strong>无需 Python 或 MLX 运行时，按需加载活跃专家权重，在 36GB Mac 上也能本地高速跑大模型。</p>
-      <div class="card-foot"><a class="source-btn" href="https://news.ycombinator.com/item?id=51022963" target="_blank" rel="noopener">原文链接 ↗</a></div>
+      <p class="detail"><strong>发生了什么：</strong>6 个仿冒 npm 编程 CLI 包下架，累计下载约 13.2 万次。</p><p class="detail"><strong>为什么值得看：</strong>伪造包会劫持代码与 API Key，提醒 Node/TS 开发者安装 AI CLI 工具时严格核对官方 scope 与仓库来源。</p>
+      <div class="card-foot"><a class="source-btn" href="https://corgea.com/research/ai-coding-cli-impersonation-npm-api-key-relay-december-2026" target="_blank" rel="noopener">原文链接 ↗</a></div>
+    </article>
+    <article class="card" data-tag="开源项目">
+      <div class="card-head">
+        <span class="badge tag-oss">开源项目</span>
+        <h2 class="card-title">pymilvus 3.0.6 PyPI 供应链攻击复盘</h2>
+      </div>
+      <p class="detail"><strong>发生了什么：</strong>Milvus 官方 Python SDK 遭未签名提交入侵并推送窃密包。</p><p class="detail"><strong>为什么值得看：</strong>用向量库搭建 RAG 或 Agent 记忆层的 Python 项目应立即锁定安全版本并排查环境凭证是否泄露。</p>
+      <div class="card-foot"><a class="source-btn" href="https://snyk.io/blog/pymilvus-pypi-compromise-credential-stealer/" target="_blank" rel="noopener">原文链接 ↗</a></div>
     </article>
     <article class="card" data-tag="模型更新">
       <div class="card-head">
         <span class="badge tag-model">模型更新</span>
-        <h2 class="card-title">Kimi K3.2 Flash</h2>
+        <h2 class="card-title">Claude Platform API（12 月 21 日变更）</h2>
       </div>
-      <p class="detail"><strong>发生了什么：</strong>月之暗面发布百万上下文轻量多模态模型，API 输入 $0.30/M。</p><p class="detail"><strong>为什么值得看：</strong>缓存命中低至 $0.006/M，官方称后续开源权重，适合高并发子 Agent、文档批处理与浏览器自动化。</p>
-      <div class="card-foot"><a class="source-btn" href="https://www.kimi.ai/blog/kimi-k3-2-flash" target="_blank" rel="noopener">原文链接 ↗</a></div>
+      <p class="detail"><strong>发生了什么：</strong>新增思考标题流式字段与严格结构化输出中断原因。</p><p class="detail"><strong>为什么值得看：</strong>可用 thinking.display 设 titles 优化 Agent 前端进度体验，并捕获 schema_enforcement_failed 防止工具调用崩溃。</p>
+      <div class="card-foot"><a class="source-btn" href="https://platform.claude.com/docs/en/release-notes/overview" target="_blank" rel="noopener">原文链接 ↗</a></div>
     </article>
     <article class="card" data-tag="模型更新">
       <div class="card-head">
         <span class="badge tag-model">模型更新</span>
-        <h2 class="card-title">Claude Opus 5.6 &amp; Sonnet 5.6</h2>
+        <h2 class="card-title">OpenAI GPT-Ada（Voyager 早期预览）</h2>
       </div>
-      <p class="detail"><strong>发生了什么：</strong>Anthropic 发布 5.6 系列，强化长程编程与漏洞挖掘。</p><p class="detail"><strong>为什么值得看：</strong>面向多小时自治编码与知识工作优化，网络安全验证测试中能发现 Mythos 5.2 漏检漏洞。</p>
-      <div class="card-foot"><a class="source-btn" href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">原文链接 ↗</a></div>
-    </article>
-    <article class="card" data-tag="模型更新">
-      <div class="card-head">
-        <span class="badge tag-model">模型更新</span>
-        <h2 class="card-title">GPT-6.2 Cyber</h2>
-      </div>
-      <p class="detail"><strong>发生了什么：</strong>OpenAI 推出网络安全专用模型，专注漏洞发现与补丁修复。</p><p class="detail"><strong>为什么值得看：</strong>面向 Daybreak Red 客户开放（含 Amazon Bedrock），可自动定位可利用漏洞并验证修复方案稳健性。</p>
-      <div class="card-foot"><a class="source-btn" href="https://openai.com/index/introducing-gpt-6-2-cyber/" target="_blank" rel="noopener">原文链接 ↗</a></div>
+      <p class="detail"><strong>发生了什么：</strong>面向企业预览的前沿模型，Codex 吞吐量实测提升超 30%。</p><p class="detail"><strong>为什么值得看：</strong>擅长内核优化、芯片与复杂工程任务，展示多 Agent 自治调优大模型推理性能的实战潜力。</p>
+      <div class="card-foot"><a class="source-btn" href="https://deploymentsafety.openai.com/gpt-ada" target="_blank" rel="noopener">原文链接 ↗</a></div>
     </article></main>
     <footer>
       <a href="archive.html">← 查看往期日报归档</a>
