@@ -261,4 +261,66 @@ jobs:
           BARK_URL: ${{ secrets.BARK_URL }}
           PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
           SITE_URL: "https://ai.130724.xyz"
-        run: python3 - << 'EOF' import json, os, re, time, urllib.request from datetime import datetime, timezone, timedelta tz_cn = timezone(timedelta(hours=8)) today = datetime.now(tz_cn).strftime("%Y-%m-%d") ts = int(time.time()) site_url = os.environ.get("SITE_URL", "").rstrip("/") title = f"AI日报 ({today})" link = f"{site_url}/{today}.html?d={today}&t={ts}" with open("raw_news.txt", "r", encoding="utf-8-sig") as f: lines = [line.strip() for line in f if line.strip()] # 提取前 3 条 [板块] 标题，用 Python 安全拼接，彻底避免乱码 headlines = [line for line in lines if re.match(r'^\[[^\]]+\]\s*.+', line)][:3] if headlines: bark_body = "\n".join(headlines) pushplus_html = "<br>".join(headlines) else: snippet = " ".join(lines[:4])[:100] bark_body = snippet or "点击查看今日 AI 资讯" pushplus_html = snippet or "点击查看今日 AI 资讯" content = f'今日 AI 资讯已更新：<br><br>{pushplus_html}<br><br><a href="{link}">👉 点击阅读完整日报</a>' bark_url = os.environ.get("BARK_URL", "").strip().rstrip("/") if bark_url: base_url, _, device_key = bark_url.rpartition("/") payload = json.dumps({ "device_key": device_key, "title": title, "body": bark_body, "url": link, "group": "AI日报" }).encode("utf-8") req = urllib.request.Request( f"{base_url}/push", data=payload, headers={"Content-Type": "application/json; charset=utf-8"}, method="POST" ) with urllib.request.urlopen(req, timeout=15) as resp: print("Bark response:", resp.read().decode("utf-8")) pushplus_token = os.environ.get("PUSHPLUS_TOKEN", "").strip() if pushplus_token: data = json.dumps({ "token": pushplus_token, "title": title, "content": content, "template": "html" }).encode("utf-8") req = urllib.request.Request( "https://www.pushplus.plus/send", data=data, headers={"Content-Type": "application/json"}, method="POST" ) with urllib.request.urlopen(req, timeout=15) as resp: print("PushPlus response:", resp.read().decode("utf-8")) EOF
+        run: |
+          python3 - << 'EOF'
+          import json, os, re, time, urllib.request
+          from datetime import datetime, timezone, timedelta
+
+          tz_cn = timezone(timedelta(hours=8))
+          today = datetime.now(tz_cn).strftime("%Y-%m-%d")
+          ts = int(time.time())
+          site_url = os.environ.get("SITE_URL", "").rstrip("/")
+          title = f"AI日报 ({today})"
+          link = f"{site_url}/{today}.html?d={today}&t={ts}"
+
+          with open("raw_news.txt", "r", encoding="utf-8-sig") as f:
+              lines = [line.strip() for line in f if line.strip()]
+
+          # 提取前 3 条 [板块] 标题，用 Python 安全拼接，彻底避免乱码
+          headlines = [line for line in lines if re.match(r'^\[[^\]]+\]\s*.+', line)][:3]
+          if headlines:
+              bark_body = "\n".join(headlines)
+              pushplus_html = "<br>".join(headlines)
+          else:
+              snippet = " ".join(lines[:4])[:100]
+              bark_body = snippet or "点击查看今日 AI 资讯"
+              pushplus_html = snippet or "点击查看今日 AI 资讯"
+
+          content = f'今日 AI 资讯已更新：<br><br>{pushplus_html}<br><br><a href="{link}">👉 点击阅读完整日报</a>'
+
+          bark_url = os.environ.get("BARK_URL", "").strip().rstrip("/")
+          if bark_url:
+              base_url, _, device_key = bark_url.rpartition("/")
+              payload = json.dumps({
+                  "device_key": device_key,
+                  "title": title,
+                  "body": bark_body,
+                  "url": link,
+                  "group": "AI日报"
+              }).encode("utf-8")
+              req = urllib.request.Request(
+                  f"{base_url}/push",
+                  data=payload,
+                  headers={"Content-Type": "application/json; charset=utf-8"},
+                  method="POST"
+              )
+              with urllib.request.urlopen(req, timeout=15) as resp:
+                  print("Bark response:", resp.read().decode("utf-8"))
+
+          pushplus_token = os.environ.get("PUSHPLUS_TOKEN", "").strip()
+          if pushplus_token:
+              data = json.dumps({
+                  "token": pushplus_token,
+                  "title": title,
+                  "content": content,
+                  "template": "html"
+              }).encode("utf-8")
+              req = urllib.request.Request(
+                  "https://www.pushplus.plus/send",
+                  data=data,
+                  headers={"Content-Type": "application/json"},
+                  method="POST"
+              )
+              with urllib.request.urlopen(req, timeout=15) as resp:
+                  print("PushPlus response:", resp.read().decode("utf-8"))
+          EOF
