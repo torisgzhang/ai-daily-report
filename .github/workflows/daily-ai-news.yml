@@ -1,0 +1,119 @@
+name: Daily AI News Build & Push
+
+on:
+  schedule:
+    # 每天 UTC 00:45（北京时间 08:45）执行
+    - cron: '45 0 * * *'
+  workflow_dispatch: # 支持在 Actions 页面手动点按钮测试
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Fetch Google Doc and generate HTML
+        env:
+          GDOC_ID: ${{ secrets.GDOC_ID }}
+          SITE_URL: "https://ai.130724.xyz" # 改成你实际绑定的子域名
+        run: |
+          mkdir -p public
+          TODAY=$(TZ=Asia/Shanghai date +%Y-%m-%d)
+
+          # 拉取 Google Doc 纯文本
+          curl -sSL "https://docs.google.com/document/d/${GDOC_ID}/export?format=txt" -o raw_news.txt
+
+          # 生成极简移动端友好 HTML（避免引入外部构建依赖）
+          python3 - << 'EOF'
+          import html, os, datetime
+
+          today = os.popen("TZ=Asia/Shanghai date +%Y-%m-%d").read().strip()
+          with open("raw_news.txt", "r", encoding="utf-8-sig") as f:
+              text = f.read().strip()
+
+          safe_body = html.escape(text).replace("\n", "<br>\n")
+          page = f"""<!DOCTYPE html>
+          <html lang="zh-CN">
+          <head>
+            <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+            <title>AI 开发者日报 - {today}</title>
+            <style>
+              body {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 720px; margin: 0 auto; padding: 20px; line-height: 1.65; color: #1f2937; background: #f9fafb; }}
+              .card {{ background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }}
+              h1 {{ font-size: 1.35rem; margin-top: 0; border-bottom: 1px solid #e5e7eb; padding-bottom: 10px; }}
+              .content {{ font-size: 0.95rem; word-break: break-word; }}
+            </style>
+          </head>
+          <body>
+            <div class="card">
+              <h1>AI 开发者日报 · {today}</h1>
+              <div class="content">{safe_body}</div>
+            </div>
+          </body>
+          </html>"""
+
+          with open(f"public/{today}.html", "w", encoding="utf-8") as f:
+              f.write(page)
+          with open("public/index.html", "w", encoding="utf-8") as f:
+              f.write(page)
+          EOF
+
+      - name: Commit and push updated site
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/
+          if git diff --staged --quiet; then
+            echo "今日内容无变化，跳过提交"
+          else
+            git commit -m "chore: update daily AI news $(TZ=Asia/Shanghai date +%Y-%m-%d)"
+            git push
+          fi
+
+      - name: Send Bark & PushPlus notifications
+        env:
+          BARK_URL: ${{ secrets.BARK_URL }}
+          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
+          SITE_URL: "https://ai.130724.xyz"
+        run: |
+          TODAY=$(TZ=Asia/Shanghai date +%Y-%m-%d)
+          TITLE="AI日报 (${TODAY})"
+          LINK="${SITE_URL}/${TODAY}.html"
+          SUMMARY=$(head -n 6 raw_news.txt | tr '\n' ' ' | cut -c 1-120)
+
+          # 推送到你的 iPhone Bark
+          if [ -n "$BARK_URL" ]; then
+            curl -sG "${BARK_URL%/}/${TITLE}/${SUMMARY}" --data-urlencode "url=${LINK}" > /dev/null || true
+          fi
+
+          # 推送到朋友的微信 PushPlus（POST JSON 接口）
+          if [ -n "$PUSHPLUS_TOKEN" ]; then
+            CONTENT="今日 AI 资讯已更新：<br>${SUMMARY}...<br><br><a href=\"${LINK}\">点击阅读完整日报</a>"
+            python3 -c '
+          import json, os, urllib.request
+          data = json.dumps({
+              "token": os.environ["PUSHPLUS_TOKEN"],
+              "title": os.environ["TITLE"],
+              "content": os.environ["CONTENT"],
+              "template": "html"
+          }).encode("utf-8")
+          req = urllib.request.Request(
+              "https://www.pushplus.plus/send",
+              data=data,
+              headers={"Content-Type": "application/json"},
+              method="POST"
+          )
+          urllib.request.urlopen(req, timeout=15)
+          ' || true
+          fi
+        env:
+          BARK_URL: ${{ secrets.BARK_URL }}
+          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
+          SITE_URL: "https://ai.130724.xyz"
+          TITLE: "AI日报"
+          CONTENT: "今日 AI 资讯已更新"
