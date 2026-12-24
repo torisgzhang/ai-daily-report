@@ -4,7 +4,7 @@ on:
   schedule:
     # 每天 UTC 00:45（北京时间 08:45）执行
     - cron: '45 0 * * *'
-  workflow_dispatch: # 支持在 Actions 页面手动点按钮测试
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -19,44 +19,229 @@ jobs:
       - name: Fetch Google Doc and generate HTML
         env:
           GDOC_ID: ${{ secrets.GDOC_ID }}
-          SITE_URL: "https://ai.130724.xyz" # 改成你实际绑定的子域名
+          SITE_URL: "https://ai.130724.xyz" # 保持为你实际绑定的子域名
         run: |
           mkdir -p public
           curl -sSL "https://docs.google.com/document/d/${GDOC_ID}/export?format=txt" -o raw_news.txt
 
           python3 - << 'EOF'
-          import html, os
+          import glob, html, os, re
 
           today = os.popen("TZ=Asia/Shanghai date +%Y-%m-%d").read().strip()
+          site_url = os.environ.get("SITE_URL", "").rstrip("/")
           with open("raw_news.txt", "r", encoding="utf-8-sig") as f:
-              text = f.read().strip()
+              raw_text = f.read().strip()
 
-          safe_body = html.escape(text).replace("\n", "<br>\n")
-          page = f"""<!DOCTYPE html>
+          # 解析标题与条目
+          lines = [line.strip() for line in raw_text.splitlines() if line.strip()]
+          page_title = lines[0] if lines and lines[0].startswith("AI") else f"AI 开发者日报（{today}）"
+          body_lines = lines[1:] if lines and lines[0].startswith("AI") else lines
+
+          items = []
+          current = None
+          for line in body_lines:
+              m_head = re.match(r'^\[([^\]]+)\]\s*(.+)$', line)
+              if m_head:
+                  if current:
+                      items.append(current)
+                  current = {
+                      "tag": m_head.group(1).strip(),
+                      "title": m_head.group(2).strip(),
+                      "details": [],
+                      "url": ""
+                  }
+              elif current:
+                  # 提取 URL
+                  m_url = re.search(r'(https?://\S+)', line)
+                  if m_url and ("链接" in line or "原文" in line or line.startswith("http")):
+                      current["url"] = m_url.group(1).rstrip(").,;\"'")
+                  else:
+                      clean_line = re.sub(r'^[-•*]\s*', '', line)
+                      current["details"].append(clean_line)
+              else:
+                  # 兜底：未按 [板块] 开头的内容
+                  items.append({"tag": "资讯", "title": line, "details": [], "url": ""})
+          if current:
+              items.append(current)
+
+          # 提取 OG 摘要
+          og_desc = " / ".join(it["title"] for it in items[:3]) if items else "每日精选 AI 工具、开源项目与模型更新"
+          og_desc_esc = html.escape(og_desc[:120])
+
+          # 生成分类标签颜色映射
+          def tag_class(tag):
+              if "工具" in tag: return "tag-tool"
+              if "开源" in tag: return "tag-oss"
+              if "模型" in tag: return "tag-model"
+              return "tag-default"
+
+          # 组装卡片 HTML
+          cards_html = []
+          tags_seen = []
+          for it in items:
+              t = it["tag"]
+              if t not in tags_seen:
+                  tags_seen.append(t)
+              details_html = ""
+              for d in it["details"]:
+                  # 自动加粗冒号前的标签（如：发生了什么：）
+                  d_esc = html.escape(d)
+                  d_esc = re.sub(r'^([^：:]{2,10}[：:])', r'<strong>\1</strong>', d_esc)
+                  d_esc = re.sub(r'(https?://[^\s<]+)', r'<a href="\1" target="_blank" rel="noopener">\1</a>', d_esc)
+                  details_html += f'<p class="detail">{d_esc}</p>'
+              link_btn = f'<a class="source-btn" href="{html.escape(it["url"])}" target="_blank" rel="noopener">原文链接 ↗</a>' if it["url"] else ""
+              cards_html.append(f"""
+              <article class="card" data-tag="{html.escape(t)}">
+                <div class="card-head">
+                  <span class="badge {tag_class(t)}">{html.escape(t)}</span>
+                  <h2 class="card-title">{html.escape(it["title"])}</h2>
+                </div>
+                {details_html}
+                {f'<div class="card-foot">{link_btn}</div>' if link_btn else ''}
+              </article>""")
+
+          filter_btns = '<button class="filter-btn active" data-filter="all">全部</button>' + "".join(
+              f'<button class="filter-btn" data-filter="{html.escape(t)}">{html.escape(t)}</button>' for t in tags_seen
+          )
+
+          common_css = """
+            :root {
+              --bg: #f3f4f6; --card-bg: #ffffff; --text: #111827; --sub: #4b5563;
+              --border: #e5e7eb; --accent: #2563eb; --btn-bg: #eff6ff; --btn-text: #1d4ed8;
+            }
+            @media (prefers-color-scheme: dark) {
+              :root {
+                --bg: #0f172a; --card-bg: #1e293b; --text: #f1f5f9; --sub: #cbd5e1;
+                --border: #334155; --accent: #60a5fa; --btn-bg: #1e3a8a; --btn-text: #bfdbfe;
+              }
+            }
+            * { box-sizing: border-box; }
+            body {
+              margin: 0; padding: 16px; background: var(--bg); color: var(--text);
+              font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", sans-serif;
+              font-size: 15px; line-height: 1.65;
+            }
+            .container { max-width: 680px; margin: 0 auto; }
+            header { margin-bottom: 16px; }
+            h1 { font-size: 1.35rem; margin: 0 0 6px; letter-spacing: -0.02em; }
+            .meta { font-size: 0.85rem; color: var(--sub); }
+            .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 18px; }
+            .filter-btn {
+              border: 1px solid var(--border); background: var(--card-bg); color: var(--sub);
+              padding: 5px 12px; border-radius: 999px; font-size: 0.85rem; cursor: pointer;
+            }
+            .filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+            .card {
+              background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px;
+              padding: 16px; margin-bottom: 12px; box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+            }
+            .card-head { margin-bottom: 8px; }
+            .badge {
+              display: inline-block; font-size: 0.72rem; font-weight: 600;
+              padding: 2px 8px; border-radius: 6px; margin-bottom: 6px;
+            }
+            .tag-tool { background: #dbeafe; color: #1e40af; }
+            .tag-oss { background: #dcfce7; color: #166534; }
+            .tag-model { background: #f3e8ff; color: #6b21a8; }
+            .tag-default { background: #e5e7eb; color: #374151; }
+            .card-title { font-size: 1.05rem; margin: 0; line-height: 1.4; }
+            .detail { margin: 6px 0; color: var(--sub); font-size: 0.94rem; word-break: break-word; }
+            .detail strong { color: var(--text); font-weight: 600; }
+            .card-foot { margin-top: 12px; }
+            .source-btn {
+              display: inline-block; background: var(--btn-bg); color: var(--btn-text);
+              text-decoration: none; font-size: 0.84rem; font-weight: 600;
+              padding: 5px 12px; border-radius: 8px;
+            }
+            footer { text-align: center; margin: 28px 0 16px; font-size: 0.88rem; color: var(--sub); }
+            footer a { color: var(--accent); text-decoration: none; font-weight: 500; }
+            .archive-list { list-style: none; padding: 0; margin: 0; }
+            .archive-list li {
+              background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px;
+              margin-bottom: 10px;
+            }
+            .archive-list a {
+              display: flex; justify-content: space-between; padding: 14px 16px;
+              color: var(--text); text-decoration: none; font-weight: 500;
+            }
+          """
+
+          page_html = f"""<!DOCTYPE html>
           <html lang="zh-CN">
           <head>
             <meta charset="utf-8">
             <meta name="viewport" content="width=device-width, initial-scale=1">
-            <title>AI 开发者日报 - {today}</title>
-            <style>
-              body {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 720px; margin: 0 auto; padding: 20px; line-height: 1.65; color: #1f2937; background: #f9fafb; }}
-              .card {{ background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }}
-              h1 {{ font-size: 1.35rem; margin-top: 0; border-bottom: 1px solid #e5e7eb; padding-bottom: 10px; }}
-              .content {{ font-size: 0.95rem; word-break: break-word; }}
-            </style>
+            <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+            <meta http-equiv="Pragma" content="no-cache">
+            <meta http-equiv="Expires" content="0">
+            <meta property="og:title" content="{html.escape(page_title)}">
+            <meta property="og:description" content="{og_desc_esc}">
+            <meta property="og:type" content="article">
+            <meta property="og:url" content="{site_url}/{today}.html">
+            <title>{html.escape(page_title)}</title>
+            <style>{common_css}</style>
           </head>
           <body>
-            <div class="card">
-              <h1>AI 开发者日报 · {today}</h1>
-              <div class="content">{safe_body}</div>
+            <div class="container">
+              <header>
+                <h1>{html.escape(page_title)}</h1>
+                <div class="meta">聚焦 AI 工具、开源项目与模型更新 · 共 {len(items)} 条精选</div>
+              </header>
+              <nav class="filters">{filter_btns}</nav>
+              <main id="list">{''.join(cards_html)}</main>
+              <footer>
+                <a href="archive.html">← 查看往期日报归档</a>
+              </footer>
             </div>
+            <script>
+              document.querySelectorAll('.filter-btn').forEach(btn => {{
+                btn.addEventListener('click', () => {{
+                  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                  btn.classList.add('active');
+                  const filter = btn.dataset.filter;
+                  document.querySelectorAll('.card').forEach(card => {{
+                    card.style.display = (filter === 'all' || card.dataset.tag === filter) ? '' : 'none';
+                  }});
+                }});
+              }});
+            </script>
           </body>
           </html>"""
 
           with open(f"public/{today}.html", "w", encoding="utf-8") as f:
-              f.write(page)
+              f.write(page_html)
           with open("public/index.html", "w", encoding="utf-8") as f:
-              f.write(page)
+              f.write(page_html)
+
+          # 自动扫描历史文件生成 archive.html
+          dates = sorted(
+              [os.path.basename(p).replace(".html", "") for p in glob.glob("public/20[0-9][0-9]-[0-9][0-9]-[0-9][0-9].html")],
+              reverse=True
+          )
+          archive_items = "".join(
+              f'<li><a href="{d}.html"><span>AI 开发者日报 · {d}</span><span>→</span></a></li>' for d in dates
+          )
+          archive_html = f"""<!DOCTYPE html>
+          <html lang="zh-CN">
+          <head>
+            <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+            <title>往期日报归档</title>
+            <style>{common_css}</style>
+          </head>
+          <body>
+            <div class="container">
+              <header>
+                <h1>往期日报归档</h1>
+                <div class="meta">共收录 {len(dates)} 期 · 点击日期直接阅读</div>
+              </header>
+              <ul class="archive-list">{archive_items}</ul>
+              <footer><a href="index.html">← 返回最新日报</a></footer>
+            </div>
+          </body>
+          </html>"""
+          with open("public/archive.html", "w", encoding="utf-8") as f:
+              f.write(archive_html)
           EOF
 
       - name: Commit and push updated site
@@ -78,17 +263,20 @@ jobs:
           SITE_URL: "https://ai.130724.xyz"
         run: |
           TODAY=$(TZ=Asia/Shanghai date +%Y-%m-%d)
+          TS=$(date +%s)
           export TITLE="AI日报 (${TODAY})"
-          export LINK="${SITE_URL}/${TODAY}.html"
-          export SUMMARY=$(head -n 6 raw_news.txt | tr '\n' ' ' | cut -c 1-120)
-          export CONTENT="今日 AI 资讯已更新：<br>${SUMMARY}...<br><br><a href=\"${LINK}\">点击阅读完整日报</a>"
+          export LINK="${SITE_URL}/${TODAY}.html?d=${TODAY}&t=${TS}"
+          export SUMMARY=$(grep -E '^\[.+\]' raw_news.txt | head -n 3 | tr '\n' '；' | cut -c 1-110)
+          if [ -z "$SUMMARY" ]; then
+            export SUMMARY=$(head -n 4 raw_news.txt | tr '\n' ' ' | cut -c 1-110)
+          fi
+          export CONTENT="今日 AI 资讯已更新：<br><br>${SUMMARY}<br><br><a href=\"${LINK}\">👉 点击阅读完整日报</a>"
 
           python3 - << 'EOF'
           import json, os, urllib.request
 
           bark_url = os.environ.get("BARK_URL", "").strip().rstrip("/")
           if bark_url:
-              # 从 https://api.day.app/your_key 提取 base 和 device_key
               base_url, _, device_key = bark_url.rpartition("/")
               payload = json.dumps({
                   "device_key": device_key,
@@ -105,8 +293,6 @@ jobs:
               )
               with urllib.request.urlopen(req, timeout=15) as resp:
                   print("Bark response:", resp.read().decode("utf-8"))
-          else:
-              print("BARK_URL is empty, skipped.")
 
           pushplus_token = os.environ.get("PUSHPLUS_TOKEN", "").strip()
           if pushplus_token:
