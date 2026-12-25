@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <meta property="og:title" content="AI 开发者日报（2026-12-25）">
+  <meta property="og:description" content="Session Master Kit（Anthropic 工程师开源） / Base44 MCP Server（Coding Skills 分发） / TestMu Embody（AI Agent 沙盒与循环指南）">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ai.130724.xyz/2026-12-25.html">
+  <title>AI 开发者日报（2026-12-25）</title>
+  <style>
+  :root {
+    --bg: #f3f4f6; --card-bg: #ffffff; --text: #111827; --sub: #4b5563;
+    --border: #e5e7eb; --accent: #2563eb; --btn-bg: #eff6ff; --btn-text: #1d4ed8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f172a; --card-bg: #1e293b; --text: #f1f5f9; --sub: #cbd5e1;
+      --border: #334155; --accent: #60a5fa; --btn-bg: #1e3a8a; --btn-text: #bfdbfe;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 16px; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", sans-serif;
+    font-size: 15px; line-height: 1.65;
+  }
+  .container { max-width: 680px; margin: 0 auto; }
+  header { margin-bottom: 16px; }
+  h1 { font-size: 1.35rem; margin: 0 0 6px; letter-spacing: -0.02em; }
+  .meta { font-size: 0.85rem; color: var(--sub); }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 18px; }
+  .filter-btn {
+    border: 1px solid var(--border); background: var(--card-bg); color: var(--sub);
+    padding: 5px 12px; border-radius: 999px; font-size: 0.85rem; cursor: pointer;
+  }
+  .filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .card {
+    background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px;
+    padding: 16px; margin-bottom: 12px; box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+  }
+  .card-head { margin-bottom: 8px; }
+  .badge {
+    display: inline-block; font-size: 0.72rem; font-weight: 600;
+    padding: 2px 8px; border-radius: 6px; margin-bottom: 6px;
+  }
+  .tag-tool { background: #dbeafe; color: #1e40af; }
+  .tag-oss { background: #dcfce7; color: #166534; }
+  .tag-model { background: #f3e8ff; color: #6b21a8; }
+  .tag-agent { background: #ffedd5; color: #9a3412; }
+  .tag-default { background: #e5e7eb; color: #374151; }
+  .card-title { font-size: 1.05rem; margin: 0; line-height: 1.4; }
+  .detail { margin: 6px 0; color: var(--sub); font-size: 0.94rem; word-break: break-word; }
+  .detail strong { color: var(--text); font-weight: 600; }
+  .card-foot { margin-top: 12px; }
+  .source-btn {
+    display: inline-block; background: var(--btn-bg); color: var(--btn-text);
+    text-decoration: none; font-size: 0.84rem; font-weight: 600;
+    padding: 5px 12px; border-radius: 8px;
+  }
+  footer { text-align: center; margin: 28px 0 16px; font-size: 0.88rem; color: var(--sub); }
+  footer a { color: var(--accent); text-decoration: none; font-weight: 500; }
+  .archive-list { list-style: none; padding: 0; margin: 0; }
+  .archive-list li {
+    background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px;
+    margin-bottom: 10px;
+  }
+  .archive-list a {
+    display: flex; justify-content: space-between; padding: 14px 16px;
+    color: var(--text); text-decoration: none; font-weight: 500;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>AI 开发者日报（2026-12-25）</h1>
+      <div class="meta">聚焦 AI 工具、开源项目与模型更新 · 共 7 条精选</div>
+    </header>
+    <nav class="filters"><button class="filter-btn active" data-filter="all">全部</button><button class="filter-btn" data-filter="Agent 架构">Agent 架构</button><button class="filter-btn" data-filter="AI 工具">AI 工具</button><button class="filter-btn" data-filter="开源项目">开源项目</button><button class="filter-btn" data-filter="模型更新">模型更新</button></nav>
+    <main id="list">
+    <article class="card" data-tag="Agent 架构">
+      <div class="card-head">
+        <span class="badge tag-agent">Agent 架构</span>
+        <h2 class="card-title">Session Master Kit（Anthropic 工程师开源）</h2>
+      </div>
+      <p class="detail"><strong>发生了什么：</strong>三层长程 Coding Agent 架构，平均上下文从 380K 降至 185K。</p><p class="detail"><strong>为什么值得看：</strong>自建 Agent 可借鉴其追加式账本存决策、交接笔记未更新时阻断上下文压缩的设计，跨模型供应商解耦更耐长跑。</p>
+      <div class="card-foot"><a class="source-btn" href="https://emergent.sh/news/anthropic-engineer-open-sources-session-master-kit" target="_blank" rel="noopener">原文链接 ↗</a></div>
+    </article>
+    <article class="card" data-tag="Agent 架构">
+      <div class="card-head">
+        <span class="badge tag-agent">Agent 架构</span>
+        <h2 class="card-title">Base44 MCP Server（Coding Skills 分发）</h2>
+      </div>
+      <p class="detail"><strong>发生了什么：</strong>MCP 服务端支持直接下发 Coding Skills，兼容客户端免单独安装。</p><p class="detail"><strong>为什么值得看：</strong>展示了一种比手动拷贝本地规则更轻量的 Skills 分发模式，自建工具链时可用 MCP 统一托管与更新 Agent 技能。</p>
+      <div class="card-foot"><a class="source-btn" href="https://docs.base44.com/changelog/developers" target="_blank" rel="noopener">原文链接 ↗</a></div>
+    </article>
+    <article class="card" data-tag="AI 工具">
+      <div class="card-head">
+        <span class="badge tag-tool">AI 工具</span>
+        <h2 class="card-title">TestMu Embody（AI Agent 沙盒与循环指南）</h2>
+      </div>
+      <p class="detail"><strong>发生了什么：</strong>通过单一 MCP 为 Agent 提供真机与桌面沙盒，用完自动销毁。</p><p class="detail"><strong>为什么值得看：</strong>覆盖手机、Mac、Linux 与模拟器，适合验证 GUI 与浏览器操作类 Agent 任务，文章还整理了主流 Agent SDK 的默认循环上限。</p>
+      <div class="card-foot"><a class="source-btn" href="https://www.testmuai.com/learning-hub/agentic-loop/" target="_blank" rel="noopener">原文链接 ↗</a></div>
+    </article>
+    <article class="card" data-tag="开源项目">
+      <div class="card-head">
+        <span class="badge tag-oss">开源项目</span>
+        <h2 class="card-title">AdalFlow 1.1.5 PyPI 供应链攻击警示</h2>
+      </div>
+      <p class="detail"><strong>发生了什么：</strong>Python AI 框架 AdalFlow 1.1.5 上线后检出恶意投毒包。</p><p class="detail"><strong>为什么值得看：</strong>使用该框架构建 LLM 工作流或 Prompt 优化管道的 Python 项目应避开 1.1.5 版本，锁定安全依赖并核查 CI 凭证。</p>
+      <div class="card-foot"><a class="source-btn" href="https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack" target="_blank" rel="noopener">原文链接 ↗</a></div>
+    </article>
+    <article class="card" data-tag="模型更新">
+      <div class="card-head">
+        <span class="badge tag-model">模型更新</span>
+        <h2 class="card-title">Tencent Hy4.1-flash（开源权重）</h2>
+      </div>
+      <p class="detail"><strong>发生了什么：</strong>腾讯开源 Hy4.1-flash，OSWorld 2.1 成功率达 74.9%。</p><p class="detail"><strong>为什么值得看：</strong>强化单 Prompt 前端开发与电脑操作能力，同步放出 INT4 权重且支持 Docker Model Runner 直接运行。</p>
+      <div class="card-foot"><a class="source-btn" href="https://huggingface.co/tencent/Hy4.1-flash" target="_blank" rel="noopener">原文链接 ↗</a></div>
+    </article>
+    <article class="card" data-tag="模型更新">
+      <div class="card-head">
+        <span class="badge tag-model">模型更新</span>
+        <h2 class="card-title">NVIDIA Nemotron-Labs Dory2.0 4B</h2>
+      </div>
+      <p class="detail"><strong>发生了什么：</strong>开源 4B 循环架构模型，256K 上下文，循环 4 次可媲美 35B。</p><p class="detail"><strong>为什么值得看：</strong>同一权重按请求动态调循环次数 1～4 次，数学与 Agent 任务输出 token 减少约 50%，本地单卡即可部署。</p>
+      <div class="card-foot"><a class="source-btn" href="https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16" target="_blank" rel="noopener">原文链接 ↗</a></div>
+    </article>
+    <article class="card" data-tag="模型更新">
+      <div class="card-head">
+        <span class="badge tag-model">模型更新</span>
+        <h2 class="card-title">Fermion Research Neutrino-2（4.8 GB）</h2>
+      </div>
+      <p class="detail"><strong>发生了什么：</strong>26B 模型压缩至 4.8 GB，M5 Air 实测 102.1 tok/s。</p><p class="detail"><strong>为什么值得看：</strong>131K 上下文仅占 6.3 GB 内存并保留 98.8% 原精度，内置支持 stdio MCP 的 Fermion Collider Agent。</p>
+      <div class="card-foot"><a class="source-btn" href="https://huggingface.co/FermionResearch/Neutrino-2" target="_blank" rel="noopener">原文链接 ↗</a></div>
+    </article></main>
+    <footer>
+      <a href="archive.html">← 查看往期日报归档</a>
+    </footer>
+  </div>
+  <script>
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        document.querySelectorAll('.card').forEach(card => {
+          card.style.display = (filter === 'all' || card.dataset.tag === filter) ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>
