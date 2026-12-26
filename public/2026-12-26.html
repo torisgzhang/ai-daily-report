@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <meta property="og:title" content="AI 开发者日报（2026-12-26）">
+  <meta property="og:description" content="Base Labs Mammoth-1 &amp; Elephant-1（开源决策模型） / Google Gemini Helium（多 Agent 路由与策略指南） / OpenAI ChatGPT for Marketing（新插件上线）">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ai.130724.xyz/2026-12-26.html">
+  <title>AI 开发者日报（2026-12-26）</title>
+  <style>
+  :root {
+    --bg: #f3f4f6; --card-bg: #ffffff; --text: #111827; --sub: #4b5563;
+    --border: #e5e7eb; --accent: #2563eb; --btn-bg: #eff6ff; --btn-text: #1d4ed8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f172a; --card-bg: #1e293b; --text: #f1f5f9; --sub: #cbd5e1;
+      --border: #334155; --accent: #60a5fa; --btn-bg: #1e3a8a; --btn-text: #bfdbfe;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 16px; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", sans-serif;
+    font-size: 15px; line-height: 1.65;
+  }
+  .container { max-width: 680px; margin: 0 auto; }
+  header { margin-bottom: 16px; }
+  h1 { font-size: 1.35rem; margin: 0 0 6px; letter-spacing: -0.02em; }
+  .meta { font-size: 0.85rem; color: var(--sub); }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 18px; }
+  .filter-btn {
+    border: 1px solid var(--border); background: var(--card-bg); color: var(--sub);
+    padding: 5px 12px; border-radius: 999px; font-size: 0.85rem; cursor: pointer;
+  }
+  .filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .card {
+    background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px;
+    padding: 16px; margin-bottom: 12px; box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+  }
+  .card-head { margin-bottom: 8px; }
+  .badge {
+    display: inline-block; font-size: 0.72rem; font-weight: 600;
+    padding: 2px 8px; border-radius: 6px; margin-bottom: 6px;
+  }
+  .tag-tool { background: #dbeafe; color: #1e40af; }
+  .tag-oss { background: #dcfce7; color: #166534; }
+  .tag-model { background: #f3e8ff; color: #6b21a8; }
+  .tag-agent { background: #ffedd5; color: #9a3412; }
+  .tag-default { background: #e5e7eb; color: #374151; }
+  .card-title { font-size: 1.05rem; margin: 0; line-height: 1.4; }
+  .detail { margin: 6px 0; color: var(--sub); font-size: 0.94rem; word-break: break-word; }
+  .detail strong { color: var(--text); font-weight: 600; }
+  .card-foot { margin-top: 12px; }
+  .source-btn {
+    display: inline-block; background: var(--btn-bg); color: var(--btn-text);
+    text-decoration: none; font-size: 0.84rem; font-weight: 600;
+    padding: 5px 12px; border-radius: 8px;
+  }
+  footer { text-align: center; margin: 28px 0 16px; font-size: 0.88rem; color: var(--sub); }
+  footer a { color: var(--accent); text-decoration: none; font-weight: 500; }
+  .archive-list { list-style: none; padding: 0; margin: 0; }
+  .archive-list li {
+    background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px;
+    margin-bottom: 10px;
+  }
+  .archive-list a {
+    display: flex; justify-content: space-between; padding: 14px 16px;
+    color: var(--text); text-decoration: none; font-weight: 500;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>AI 开发者日报（2026-12-26）</h1>
+      <div class="meta">聚焦 AI 工具、开源项目与模型更新 · 共 7 条精选</div>
+    </header>
+    <nav class="filters"><button class="filter-btn active" data-filter="all">全部</button><button class="filter-btn" data-filter="Agent 架构">Agent 架构</button><button class="filter-btn" data-filter="AI 工具">AI 工具</button><button class="filter-btn" data-filter="开源项目">开源项目</button><button class="filter-btn" data-filter="模型更新">模型更新</button></nav>
+    <main id="list">
+    <article class="card" data-tag="Agent 架构">
+      <div class="card-head">
+        <span class="badge tag-agent">Agent 架构</span>
+        <h2 class="card-title">Base Labs Mammoth-1 &amp; Elephant-1（开源决策模型）</h2>
+      </div>
+      <p class="detail"><strong>发生了什么：</strong>Baseten 开源五款决策模型，瞄准生产环境亚百毫秒延迟。</p><p class="detail"><strong>为什么值得看：</strong>自建 Agent 可用专用小决策模型替代主大模型做工具路由、安全拦截与审核门禁，将单步判断压至 100ms 内。</p>
+      <div class="card-foot"><a class="source-btn" href="https://labs.baseten.co/articles/mammoth-1-and-elephant-1-frontier-decision-models" target="_blank" rel="noopener">原文链接 ↗</a></div>
+    </article>
+    <article class="card" data-tag="Agent 架构">
+      <div class="card-head">
+        <span class="badge tag-agent">Agent 架构</span>
+        <h2 class="card-title">Google Gemini Helium（多 Agent 路由与策略指南）</h2>
+      </div>
+      <p class="detail"><strong>发生了什么：</strong>上线五档思考等级与自动视频模式，支持长解码与隐式缓存。</p><p class="detail"><strong>为什么值得看：</strong>自建多 Agent 架构可用 MINIMAL 或 LOW 做高频子任务路由，并配合 CEL 策略先 dry-run 记录越界再拦截。</p>
+      <div class="card-foot"><a class="source-btn" href="https://docs.cloud.google.com/gemini/platform/models/guides/gemini-helium" target="_blank" rel="noopener">原文链接 ↗</a></div>
+    </article>
+    <article class="card" data-tag="AI 工具">
+      <div class="card-head">
+        <span class="badge tag-tool">AI 工具</span>
+        <h2 class="card-title">OpenAI ChatGPT for Marketing（新插件上线）</h2>
+      </div>
+      <p class="detail"><strong>发生了什么：</strong>OpenAI 推出营销专用 ChatGPT 插件与工作流套件。</p><p class="detail"><strong>为什么值得看：</strong>提供即插即用的内容投放、素材分析与活动协同工作流，适合独立开发者或小团队减少重复营销整理工作。</p>
+      <div class="card-foot"><a class="source-btn" href="https://emergent.sh/news/openai-launches-chatgpt-marketing-new-plugin" target="_blank" rel="noopener">原文链接 ↗</a></div>
+    </article>
+    <article class="card" data-tag="AI 工具">
+      <div class="card-head">
+        <span class="badge tag-tool">AI 工具</span>
+        <h2 class="card-title">Pangram 4.2（AI 文本检测模型更新）</h2>
+      </div>
+      <p class="detail"><strong>发生了什么：</strong>大幅扩充前沿模型合成数据，GPT-6.3 Astra 漏检率降至 2.2%。</p><p class="detail"><strong>为什么值得看：</strong>长文本创意写作漏检率从 48% 压至 0.3%，修复罕见 Unicode 干扰，适合需要内容来源校验的工作流（代码场景除外）。</p>
+      <div class="card-foot"><a class="source-btn" href="https://www.pangram.com/research/model-card/pangram-4-2" target="_blank" rel="noopener">原文链接 ↗</a></div>
+    </article>
+    <article class="card" data-tag="开源项目">
+      <div class="card-head">
+        <span class="badge tag-oss">开源项目</span>
+        <h2 class="card-title">SakanaAI/longtail-tts（2B 日语长尾 TTS）</h2>
+      </div>
+      <p class="detail"><strong>发生了什么：</strong>开源评估代码与权重，无注音冷门汉字朗读得分 92.3%。</p><p class="detail"><strong>为什么值得看：</strong>基于 Qwen3-TTS 与 13.9 万小时合成语料训练，展示用教师模型造长尾合成数据补齐垂直词库短板的思路（权重仅非商用）。</p>
+      <div class="card-foot"><a class="source-btn" href="https://huggingface.co/SakanaAI/longtail-tts" target="_blank" rel="noopener">原文链接 ↗</a></div>
+    </article>
+    <article class="card" data-tag="模型更新">
+      <div class="card-head">
+        <span class="badge tag-model">模型更新</span>
+        <h2 class="card-title">Google Gemini Helium for cyber（防御安全专版）</h2>
+      </div>
+      <p class="detail"><strong>发生了什么：</strong>Google Cloud 正式上线安全防御专版，开放白名单接入。</p><p class="detail"><strong>为什么值得看：</strong>面向防御性网络安全与高并发代码审计优化，同期 CodeMender 预览版也已支持直接指定 gemini-helium 模型。</p>
+      <div class="card-foot"><a class="source-btn" href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes" target="_blank" rel="noopener">原文链接 ↗</a></div>
+    </article>
+    <article class="card" data-tag="模型更新">
+      <div class="card-head">
+        <span class="badge tag-model">模型更新</span>
+        <h2 class="card-title">Meta &amp; CMU Memor（6B 空间记忆基础模型）</h2>
+      </div>
+      <p class="detail"><strong>发生了什么：</strong>单一冻结 6B 骨干支持 3D 重建、追踪与导航等五类任务。</p><p class="detail"><strong>为什么值得看：</strong>下游解码器仅需不到 5% 预训练算力即可微调，提供可复用共享视觉记忆的工程范式（权重与代码待后续放出）。</p>
+      <div class="card-foot"><a class="source-btn" href="https://facebookresearch.github.io/memor/" target="_blank" rel="noopener">原文链接 ↗</a></div>
+    </article></main>
+    <footer>
+      <a href="archive.html">← 查看往期日报归档</a>
+    </footer>
+  </div>
+  <script>
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        document.querySelectorAll('.card').forEach(card => {
+          card.style.display = (filter === 'all' || card.dataset.tag === filter) ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>
