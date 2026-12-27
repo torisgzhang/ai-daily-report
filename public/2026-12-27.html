@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <meta property="og:title" content="AI 开发者日报（2026-12-27）">
+  <meta property="og:description" content="RSIBench（Agent 自改 Pi Harness 基准） / 多 Agent 交接失真研究（JGHP 结构化协议） / Claude Saved Logins（Beta 上线）">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ai.130724.xyz/2026-12-27.html">
+  <title>AI 开发者日报（2026-12-27）</title>
+  <style>
+  :root {
+    --bg: #f3f4f6; --card-bg: #ffffff; --text: #111827; --sub: #4b5563;
+    --border: #e5e7eb; --accent: #2563eb; --btn-bg: #eff6ff; --btn-text: #1d4ed8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f172a; --card-bg: #1e293b; --text: #f1f5f9; --sub: #cbd5e1;
+      --border: #334155; --accent: #60a5fa; --btn-bg: #1e3a8a; --btn-text: #bfdbfe;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 16px; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", sans-serif;
+    font-size: 15px; line-height: 1.65;
+  }
+  .container { max-width: 680px; margin: 0 auto; }
+  header { margin-bottom: 16px; }
+  h1 { font-size: 1.35rem; margin: 0 0 6px; letter-spacing: -0.02em; }
+  .meta { font-size: 0.85rem; color: var(--sub); }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 18px; }
+  .filter-btn {
+    border: 1px solid var(--border); background: var(--card-bg); color: var(--sub);
+    padding: 5px 12px; border-radius: 999px; font-size: 0.85rem; cursor: pointer;
+  }
+  .filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .card {
+    background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px;
+    padding: 16px; margin-bottom: 12px; box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+  }
+  .card-head { margin-bottom: 8px; }
+  .badge {
+    display: inline-block; font-size: 0.72rem; font-weight: 600;
+    padding: 2px 8px; border-radius: 6px; margin-bottom: 6px;
+  }
+  .tag-tool { background: #dbeafe; color: #1e40af; }
+  .tag-oss { background: #dcfce7; color: #166534; }
+  .tag-model { background: #f3e8ff; color: #6b21a8; }
+  .tag-agent { background: #ffedd5; color: #9a3412; }
+  .tag-default { background: #e5e7eb; color: #374151; }
+  .card-title { font-size: 1.05rem; margin: 0; line-height: 1.4; }
+  .detail { margin: 6px 0; color: var(--sub); font-size: 0.94rem; word-break: break-word; }
+  .detail strong { color: var(--text); font-weight: 600; }
+  .card-foot { margin-top: 12px; }
+  .source-btn {
+    display: inline-block; background: var(--btn-bg); color: var(--btn-text);
+    text-decoration: none; font-size: 0.84rem; font-weight: 600;
+    padding: 5px 12px; border-radius: 8px;
+  }
+  footer { text-align: center; margin: 28px 0 16px; font-size: 0.88rem; color: var(--sub); }
+  footer a { color: var(--accent); text-decoration: none; font-weight: 500; }
+  .archive-list { list-style: none; padding: 0; margin: 0; }
+  .archive-list li {
+    background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px;
+    margin-bottom: 10px;
+  }
+  .archive-list a {
+    display: flex; justify-content: space-between; padding: 14px 16px;
+    color: var(--text); text-decoration: none; font-weight: 500;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>AI 开发者日报（2026-12-27）</h1>
+      <div class="meta">聚焦 AI 工具、开源项目与模型更新 · 共 7 条精选</div>
+    </header>
+    <nav class="filters"><button class="filter-btn active" data-filter="all">全部</button><button class="filter-btn" data-filter="Agent 架构">Agent 架构</button><button class="filter-btn" data-filter="AI 工具">AI 工具</button><button class="filter-btn" data-filter="开源项目">开源项目</button><button class="filter-btn" data-filter="模型更新">模型更新</button></nav>
+    <main id="list">
+    <article class="card" data-tag="Agent 架构">
+      <div class="card-head">
+        <span class="badge tag-agent">Agent 架构</span>
+        <h2 class="card-title">RSIBench（Agent 自改 Pi Harness 基准）</h2>
+      </div>
+      <p class="detail"><strong>发生了什么：</strong>评测 7 款前沿模型自主修改 Pi Harness 18 个模块。</p><p class="detail"><strong>为什么值得看：</strong>固定权重下 Claude Opus 5 泛化提升 8.33pp、Kimi K3 提升 7.05pp；自建 Agent 可借鉴其执行校验优先于改 Prompt 的思路。</p>
+      <div class="card-foot"><a class="source-btn" href="https://arxiv.org/html/2612.41450" target="_blank" rel="noopener">原文链接 ↗</a></div>
+    </article>
+    <article class="card" data-tag="Agent 架构">
+      <div class="card-head">
+        <span class="badge tag-agent">Agent 架构</span>
+        <h2 class="card-title">多 Agent 交接失真研究（JGHP 结构化协议）</h2>
+      </div>
+      <p class="detail"><strong>发生了什么：</strong>1,440 次纯文本 Agent 交接中 29% 决策被反转。</p><p class="detail"><strong>为什么值得看：</strong>半数以上反转引入了新错误且 25% 状态遗漏事实；自建多 Agent 协作应使用结构化协议传参，勿只靠自由文本总结。</p>
+      <div class="card-foot"><a class="source-btn" href="https://emergent.sh/news/llm-agent-handoffs-reverse-decisions-study" target="_blank" rel="noopener">原文链接 ↗</a></div>
+    </article>
+    <article class="card" data-tag="Agent 架构">
+      <div class="card-head">
+        <span class="badge tag-agent">Agent 架构</span>
+        <h2 class="card-title">Claude Saved Logins（Beta 上线）</h2>
+      </div>
+      <p class="detail"><strong>发生了什么：</strong>支持保存网站账密供云端或 Mac 浏览器任务自动登录。</p><p class="detail"><strong>为什么值得看：</strong>实测揭示删除凭据不会注销已登录会话及提示词注入风险，自建浏览器 Agent 时需隔离凭据并限制自动放行范围。</p>
+      <div class="card-foot"><a class="source-btn" href="https://www.eigent.ai/blog/what-is-claude-saved-logins" target="_blank" rel="noopener">原文链接 ↗</a></div>
+    </article>
+    <article class="card" data-tag="AI 工具">
+      <div class="card-head">
+        <span class="badge tag-tool">AI 工具</span>
+        <h2 class="card-title">Things 3.26（MCP 公测）</h2>
+      </div>
+      <p class="detail"><strong>发生了什么：</strong>Things 待办应用正式接入 MCP，支持对接 Claude 等。</p><p class="detail"><strong>为什么值得看：</strong>其云端 MCP 默认仅允许写入而不可读取用户待办数据，兼顾自然语言建任务与本地隐私安全。</p>
+      <div class="card-foot"><a class="source-btn" href="https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/" target="_blank" rel="noopener">原文链接 ↗</a></div>
+    </article>
+    <article class="card" data-tag="AI 工具">
+      <div class="card-head">
+        <span class="badge tag-tool">AI 工具</span>
+        <h2 class="card-title">MCP Inspector 调试指南（TestMu AI 更新）</h2>
+      </div>
+      <p class="detail"><strong>发生了什么：</strong>系统梳理 MCP 服务端协议调试、工具测试与排障步骤。</p><p class="detail"><strong>为什么值得看：</strong>自研 MCP Server 对接 Claude Code 或 Cursor 时，可用来快速校验 Tool Schema 与响应负载。</p>
+      <div class="card-foot"><a class="source-btn" href="https://www.testmuai.com/learning-hub/mcp-inspector/" target="_blank" rel="noopener">原文链接 ↗</a></div>
+    </article>
+    <article class="card" data-tag="开源项目">
+      <div class="card-head">
+        <span class="badge tag-oss">开源项目</span>
+        <h2 class="card-title">pingdotgg/t3code v0.1.18</h2>
+      </div>
+      <p class="detail"><strong>发生了什么：</strong>TypeScript 开源控制端发布，含 2,398 项改动。</p><p class="detail"><strong>为什么值得看：</strong>原生集成 GitHub Copilot 登录并统一管理 Claude Code、Codex 与 OpenCode，MIT 协议跨桌面与移动端。</p>
+      <div class="card-foot"><a class="source-btn" href="https://github.com/pingdotgg/t3code" target="_blank" rel="noopener">原文链接 ↗</a></div>
+    </article>
+    <article class="card" data-tag="模型更新">
+      <div class="card-head">
+        <span class="badge tag-model">模型更新</span>
+        <h2 class="card-title">inclusionAI/Ling-3.3-flash（MIT 开源）</h2>
+      </div>
+      <p class="detail"><strong>发生了什么：</strong>蚂蚁开源 560B/25B 激活原生多模态 MoE 模型。</p><p class="detail"><strong>为什么值得看：</strong>同步放出投机解码草稿模型 Ling-3.3-flash-dspark（一次提案最多 5 token），适合长上下文 Agent 与推理加速。</p>
+      <div class="card-foot"><a class="source-btn" href="https://huggingface.co/inclusionAI/Ling-3.3-flash" target="_blank" rel="noopener">原文链接 ↗</a></div>
+    </article></main>
+    <footer>
+      <a href="archive.html">← 查看往期日报归档</a>
+    </footer>
+  </div>
+  <script>
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        document.querySelectorAll('.card').forEach(card => {
+          card.style.display = (filter === 'all' || card.dataset.tag === filter) ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>

@@ -6,11 +6,11 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <meta property="og:title" content="AI 开发者日报（2026-12-26）">
-  <meta property="og:description" content="Base Labs Mammoth-1 &amp; Elephant-1（开源决策模型） / Google Gemini Helium（多 Agent 路由与策略指南） / OpenAI ChatGPT for Marketing（新插件上线）">
+  <meta property="og:title" content="AI 开发者日报（2026-12-27）">
+  <meta property="og:description" content="RSIBench（Agent 自改 Pi Harness 基准） / 多 Agent 交接失真研究（JGHP 结构化协议） / Claude Saved Logins（Beta 上线）">
   <meta property="og:type" content="article">
-  <meta property="og:url" content="https://ai.130724.xyz/2026-12-26.html">
-  <title>AI 开发者日报（2026-12-26）</title>
+  <meta property="og:url" content="https://ai.130724.xyz/2026-12-27.html">
+  <title>AI 开发者日报（2026-12-27）</title>
   <style>
   :root {
     --bg: #f3f4f6; --card-bg: #ffffff; --text: #111827; --sub: #4b5563;
@@ -77,7 +77,7 @@
 <body>
   <div class="container">
     <header>
-      <h1>AI 开发者日报（2026-12-26）</h1>
+      <h1>AI 开发者日报（2026-12-27）</h1>
       <div class="meta">聚焦 AI 工具、开源项目与模型更新 · 共 7 条精选</div>
     </header>
     <nav class="filters"><button class="filter-btn active" data-filter="all">全部</button><button class="filter-btn" data-filter="Agent 架构">Agent 架构</button><button class="filter-btn" data-filter="AI 工具">AI 工具</button><button class="filter-btn" data-filter="开源项目">开源项目</button><button class="filter-btn" data-filter="模型更新">模型更新</button></nav>
@@ -85,58 +85,58 @@
     <article class="card" data-tag="Agent 架构">
       <div class="card-head">
         <span class="badge tag-agent">Agent 架构</span>
-        <h2 class="card-title">Base Labs Mammoth-1 &amp; Elephant-1（开源决策模型）</h2>
+        <h2 class="card-title">RSIBench（Agent 自改 Pi Harness 基准）</h2>
       </div>
-      <p class="detail"><strong>发生了什么：</strong>Baseten 开源五款决策模型，瞄准生产环境亚百毫秒延迟。</p><p class="detail"><strong>为什么值得看：</strong>自建 Agent 可用专用小决策模型替代主大模型做工具路由、安全拦截与审核门禁，将单步判断压至 100ms 内。</p>
-      <div class="card-foot"><a class="source-btn" href="https://labs.baseten.co/articles/mammoth-1-and-elephant-1-frontier-decision-models" target="_blank" rel="noopener">原文链接 ↗</a></div>
+      <p class="detail"><strong>发生了什么：</strong>评测 7 款前沿模型自主修改 Pi Harness 18 个模块。</p><p class="detail"><strong>为什么值得看：</strong>固定权重下 Claude Opus 5 泛化提升 8.33pp、Kimi K3 提升 7.05pp；自建 Agent 可借鉴其执行校验优先于改 Prompt 的思路。</p>
+      <div class="card-foot"><a class="source-btn" href="https://arxiv.org/html/2612.41450" target="_blank" rel="noopener">原文链接 ↗</a></div>
     </article>
     <article class="card" data-tag="Agent 架构">
       <div class="card-head">
         <span class="badge tag-agent">Agent 架构</span>
-        <h2 class="card-title">Google Gemini Helium（多 Agent 路由与策略指南）</h2>
+        <h2 class="card-title">多 Agent 交接失真研究（JGHP 结构化协议）</h2>
       </div>
-      <p class="detail"><strong>发生了什么：</strong>上线五档思考等级与自动视频模式，支持长解码与隐式缓存。</p><p class="detail"><strong>为什么值得看：</strong>自建多 Agent 架构可用 MINIMAL 或 LOW 做高频子任务路由，并配合 CEL 策略先 dry-run 记录越界再拦截。</p>
-      <div class="card-foot"><a class="source-btn" href="https://docs.cloud.google.com/gemini/platform/models/guides/gemini-helium" target="_blank" rel="noopener">原文链接 ↗</a></div>
+      <p class="detail"><strong>发生了什么：</strong>1,440 次纯文本 Agent 交接中 29% 决策被反转。</p><p class="detail"><strong>为什么值得看：</strong>半数以上反转引入了新错误且 25% 状态遗漏事实；自建多 Agent 协作应使用结构化协议传参，勿只靠自由文本总结。</p>
+      <div class="card-foot"><a class="source-btn" href="https://emergent.sh/news/llm-agent-handoffs-reverse-decisions-study" target="_blank" rel="noopener">原文链接 ↗</a></div>
+    </article>
+    <article class="card" data-tag="Agent 架构">
+      <div class="card-head">
+        <span class="badge tag-agent">Agent 架构</span>
+        <h2 class="card-title">Claude Saved Logins（Beta 上线）</h2>
+      </div>
+      <p class="detail"><strong>发生了什么：</strong>支持保存网站账密供云端或 Mac 浏览器任务自动登录。</p><p class="detail"><strong>为什么值得看：</strong>实测揭示删除凭据不会注销已登录会话及提示词注入风险，自建浏览器 Agent 时需隔离凭据并限制自动放行范围。</p>
+      <div class="card-foot"><a class="source-btn" href="https://www.eigent.ai/blog/what-is-claude-saved-logins" target="_blank" rel="noopener">原文链接 ↗</a></div>
     </article>
     <article class="card" data-tag="AI 工具">
       <div class="card-head">
         <span class="badge tag-tool">AI 工具</span>
-        <h2 class="card-title">OpenAI ChatGPT for Marketing（新插件上线）</h2>
+        <h2 class="card-title">Things 3.26（MCP 公测）</h2>
       </div>
-      <p class="detail"><strong>发生了什么：</strong>OpenAI 推出营销专用 ChatGPT 插件与工作流套件。</p><p class="detail"><strong>为什么值得看：</strong>提供即插即用的内容投放、素材分析与活动协同工作流，适合独立开发者或小团队减少重复营销整理工作。</p>
-      <div class="card-foot"><a class="source-btn" href="https://emergent.sh/news/openai-launches-chatgpt-marketing-new-plugin" target="_blank" rel="noopener">原文链接 ↗</a></div>
+      <p class="detail"><strong>发生了什么：</strong>Things 待办应用正式接入 MCP，支持对接 Claude 等。</p><p class="detail"><strong>为什么值得看：</strong>其云端 MCP 默认仅允许写入而不可读取用户待办数据，兼顾自然语言建任务与本地隐私安全。</p>
+      <div class="card-foot"><a class="source-btn" href="https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/" target="_blank" rel="noopener">原文链接 ↗</a></div>
     </article>
     <article class="card" data-tag="AI 工具">
       <div class="card-head">
         <span class="badge tag-tool">AI 工具</span>
-        <h2 class="card-title">Pangram 4.2（AI 文本检测模型更新）</h2>
+        <h2 class="card-title">MCP Inspector 调试指南（TestMu AI 更新）</h2>
       </div>
-      <p class="detail"><strong>发生了什么：</strong>大幅扩充前沿模型合成数据，GPT-6.3 Astra 漏检率降至 2.2%。</p><p class="detail"><strong>为什么值得看：</strong>长文本创意写作漏检率从 48% 压至 0.3%，修复罕见 Unicode 干扰，适合需要内容来源校验的工作流（代码场景除外）。</p>
-      <div class="card-foot"><a class="source-btn" href="https://www.pangram.com/research/model-card/pangram-4-2" target="_blank" rel="noopener">原文链接 ↗</a></div>
+      <p class="detail"><strong>发生了什么：</strong>系统梳理 MCP 服务端协议调试、工具测试与排障步骤。</p><p class="detail"><strong>为什么值得看：</strong>自研 MCP Server 对接 Claude Code 或 Cursor 时，可用来快速校验 Tool Schema 与响应负载。</p>
+      <div class="card-foot"><a class="source-btn" href="https://www.testmuai.com/learning-hub/mcp-inspector/" target="_blank" rel="noopener">原文链接 ↗</a></div>
     </article>
     <article class="card" data-tag="开源项目">
       <div class="card-head">
         <span class="badge tag-oss">开源项目</span>
-        <h2 class="card-title">SakanaAI/longtail-tts（2B 日语长尾 TTS）</h2>
+        <h2 class="card-title">pingdotgg/t3code v0.1.18</h2>
       </div>
-      <p class="detail"><strong>发生了什么：</strong>开源评估代码与权重，无注音冷门汉字朗读得分 92.3%。</p><p class="detail"><strong>为什么值得看：</strong>基于 Qwen3-TTS 与 13.9 万小时合成语料训练，展示用教师模型造长尾合成数据补齐垂直词库短板的思路（权重仅非商用）。</p>
-      <div class="card-foot"><a class="source-btn" href="https://huggingface.co/SakanaAI/longtail-tts" target="_blank" rel="noopener">原文链接 ↗</a></div>
+      <p class="detail"><strong>发生了什么：</strong>TypeScript 开源控制端发布，含 2,398 项改动。</p><p class="detail"><strong>为什么值得看：</strong>原生集成 GitHub Copilot 登录并统一管理 Claude Code、Codex 与 OpenCode，MIT 协议跨桌面与移动端。</p>
+      <div class="card-foot"><a class="source-btn" href="https://github.com/pingdotgg/t3code" target="_blank" rel="noopener">原文链接 ↗</a></div>
     </article>
     <article class="card" data-tag="模型更新">
       <div class="card-head">
         <span class="badge tag-model">模型更新</span>
-        <h2 class="card-title">Google Gemini Helium for cyber（防御安全专版）</h2>
+        <h2 class="card-title">inclusionAI/Ling-3.3-flash（MIT 开源）</h2>
       </div>
-      <p class="detail"><strong>发生了什么：</strong>Google Cloud 正式上线安全防御专版，开放白名单接入。</p><p class="detail"><strong>为什么值得看：</strong>面向防御性网络安全与高并发代码审计优化，同期 CodeMender 预览版也已支持直接指定 gemini-helium 模型。</p>
-      <div class="card-foot"><a class="source-btn" href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes" target="_blank" rel="noopener">原文链接 ↗</a></div>
-    </article>
-    <article class="card" data-tag="模型更新">
-      <div class="card-head">
-        <span class="badge tag-model">模型更新</span>
-        <h2 class="card-title">Meta &amp; CMU Memor（6B 空间记忆基础模型）</h2>
-      </div>
-      <p class="detail"><strong>发生了什么：</strong>单一冻结 6B 骨干支持 3D 重建、追踪与导航等五类任务。</p><p class="detail"><strong>为什么值得看：</strong>下游解码器仅需不到 5% 预训练算力即可微调，提供可复用共享视觉记忆的工程范式（权重与代码待后续放出）。</p>
-      <div class="card-foot"><a class="source-btn" href="https://facebookresearch.github.io/memor/" target="_blank" rel="noopener">原文链接 ↗</a></div>
+      <p class="detail"><strong>发生了什么：</strong>蚂蚁开源 560B/25B 激活原生多模态 MoE 模型。</p><p class="detail"><strong>为什么值得看：</strong>同步放出投机解码草稿模型 Ling-3.3-flash-dspark（一次提案最多 5 token），适合长上下文 Agent 与推理加速。</p>
+      <div class="card-foot"><a class="source-btn" href="https://huggingface.co/inclusionAI/Ling-3.3-flash" target="_blank" rel="noopener">原文链接 ↗</a></div>
     </article></main>
     <footer>
       <a href="archive.html">← 查看往期日报归档</a>
