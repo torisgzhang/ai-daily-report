@@ -6,11 +6,11 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <meta property="og:title" content="AI 开发者日报（2026-12-29）">
-  <meta property="og:description" content="OpenClaw v2026.12.22（MIT 开源） / Mistral Vibe 云端沙盒入侵事件复盘 / Dify v1.21.1（Per-Agent MCP OAuth）">
+  <meta property="og:title" content="AI 开发者日报（2026-12-30）">
+  <meta property="og:description" content="FastAPI 内置 MCP 支持（集成 FastMCP） / LiteLLM 网关主密钥被盗事件复盘（React2Shell） / Expo MCP Server 云端模拟器指南">
   <meta property="og:type" content="article">
-  <meta property="og:url" content="https://ai.130724.xyz/2026-12-29.html">
-  <title>AI 开发者日报（2026-12-29）</title>
+  <meta property="og:url" content="https://ai.130724.xyz/2026-12-30.html">
+  <title>AI 开发者日报（2026-12-30）</title>
   <style>
   :root {
     --bg: #f3f4f6; --card-bg: #ffffff; --text: #111827; --sub: #4b5563;
@@ -77,7 +77,7 @@
 <body>
   <div class="container">
     <header>
-      <h1>AI 开发者日报（2026-12-29）</h1>
+      <h1>AI 开发者日报（2026-12-30）</h1>
       <div class="meta">聚焦 AI 工具、开源项目与模型更新 · 共 7 条精选</div>
     </header>
     <nav class="filters"><button class="filter-btn active" data-filter="all">全部</button><button class="filter-btn" data-filter="Agent 架构">Agent 架构</button><button class="filter-btn" data-filter="AI 工具">AI 工具</button><button class="filter-btn" data-filter="开源项目">开源项目</button><button class="filter-btn" data-filter="模型更新">模型更新</button></nav>
@@ -85,58 +85,58 @@
     <article class="card" data-tag="Agent 架构">
       <div class="card-head">
         <span class="badge tag-agent">Agent 架构</span>
-        <h2 class="card-title">OpenClaw v2026.12.22（MIT 开源）</h2>
+        <h2 class="card-title">FastAPI 内置 MCP 支持（集成 FastMCP）</h2>
       </div>
-      <p class="detail"><strong>发生了什么：</strong>合并 260 个 PR，支持网关重启后子 Agent 断点续跑。</p><p class="detail"><strong>为什么值得看：</strong>自建个人或 Coding Agent 可借鉴其子 Agent 持久化恢复与非阻塞重置设计，避免长任务因服务重启全部重来。</p>
-      <div class="card-foot"><a class="source-btn" href="https://github.com/openclaw/openclaw/releases" target="_blank" rel="noopener">原文链接 ↗</a></div>
+      <p class="detail"><strong>发生了什么：</strong>装 mcp 扩展并用 @mcp.tool 即可把接口暴露给 Agent。</p><p class="detail"><strong>为什么值得看：</strong>自建个人或企业 Agent 工具层时，可直接复用现有 FastAPI 路由与 FastMCP 鉴权体系，省去单独维护 MCP 服务进程。</p>
+      <div class="card-foot"><a class="source-btn" href="https://fastapi.tiangolo.com/tutorial/mcp/" target="_blank" rel="noopener">原文链接 ↗</a></div>
     </article>
     <article class="card" data-tag="Agent 架构">
       <div class="card-head">
         <span class="badge tag-agent">Agent 架构</span>
-        <h2 class="card-title">Mistral Vibe 云端沙盒入侵事件复盘</h2>
+        <h2 class="card-title">LiteLLM 网关主密钥被盗事件复盘（React2Shell）</h2>
       </div>
-      <p class="detail"><strong>发生了什么：</strong>确认 11 月初部分 Vibe 沙盒遭未授权访问，可能波及代码。</p><p class="detail"><strong>为什么值得看：</strong>警示自建云端 Coding Agent 时必须采用短生命周期只读 Token、隔离仓库凭据并补齐沙盒内文件读取审计日志。</p>
-      <div class="card-foot"><a class="source-btn" href="https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html" target="_blank" rel="noopener">原文链接 ↗</a></div>
-    </article>
-    <article class="card" data-tag="Agent 架构">
-      <div class="card-head">
-        <span class="badge tag-agent">Agent 架构</span>
-        <h2 class="card-title">Dify v1.21.1（Per-Agent MCP OAuth）</h2>
-      </div>
-      <p class="detail"><strong>发生了什么：</strong>新增按 Agent 细粒度 MCP OAuth 控权与 difyctl CLI。</p><p class="detail"><strong>为什么值得看：</strong>支持用本地 Claude Code 或 Codex 直接构建测试自托管工作流，按 Agent 隔离 OAuth 权限值得自建系统参考。</p>
-      <div class="card-foot"><a class="source-btn" href="https://github.com/langgenius/dify/releases" target="_blank" rel="noopener">原文链接 ↗</a></div>
+      <p class="detail"><strong>发生了什么：</strong>攻击者借 Next.js 漏洞窃取环境变量主密钥并伪造百万额度。</p><p class="detail"><strong>为什么值得看：</strong>警示自建 Agent 网关切勿把 Master Key 与 Salt 混用或直接暴露在应用环境变量中，并及时排查 LiteLLM SQL 注入补丁。</p>
+      <div class="card-foot"><a class="source-btn" href="https://thehackernews.com/2026/12/react2shell-attacker-steals-litellm.html" target="_blank" rel="noopener">原文链接 ↗</a></div>
     </article>
     <article class="card" data-tag="AI 工具">
       <div class="card-head">
         <span class="badge tag-tool">AI 工具</span>
-        <h2 class="card-title">OpenAI Codex Cloud 实时 iPhone/iPad 预览</h2>
+        <h2 class="card-title">Expo MCP Server 云端模拟器指南</h2>
       </div>
-      <p class="detail"><strong>发生了什么：</strong>无需配置 Xcode 即可在浏览器或手机侧边实时预览 SwiftUI。</p><p class="detail"><strong>为什么值得看：</strong>把代码生成与交互验证放进同一对话流，大幅缩短移动端原型试错周期（正式签名打包仍需 Mac 与 Xcode）。</p>
-      <div class="card-foot"><a class="source-btn" href="https://aicoder.com/news/news-20261229-openai-codex-cloud-ios-app-live-preview-iphone-ipad" target="_blank" rel="noopener">原文链接 ↗</a></div>
+      <p class="detail"><strong>发生了什么：</strong>免安装远程 MCP 接入云端 iOS/Android 模拟器与 EAS Build。</p><p class="detail"><strong>为什么值得看：</strong>支持 OAuth 鉴权且无需本地安装重型模拟器，适合移动端开发用云端 Coding Agent 做构建与自动化界面验证。</p>
+      <div class="card-foot"><a class="source-btn" href="https://www.testmuai.com/blog/expo-mcp/" target="_blank" rel="noopener">原文链接 ↗</a></div>
+    </article>
+    <article class="card" data-tag="AI 工具">
+      <div class="card-head">
+        <span class="badge tag-tool">AI 工具</span>
+        <h2 class="card-title">OpenSSH 10.7 发布（AI 辅助发现漏洞修复）</h2>
+      </div>
+      <p class="detail"><strong>发生了什么：</strong>修复多项漏洞并预告弃用压缩、旧密钥交换算法与 scp -R。</p><p class="detail"><strong>为什么值得看：</strong>本次多处 bug 由 AI 工具辅助检出，同时明确后量子加密迁移路线，建议运维自托管服务器与开发机关注升级节奏。</p>
+      <div class="card-foot"><a class="source-btn" href="https://devhunt.org/news/2026-12-29" target="_blank" rel="noopener">原文链接 ↗</a></div>
     </article>
     <article class="card" data-tag="开源项目">
       <div class="card-head">
         <span class="badge tag-oss">开源项目</span>
-        <h2 class="card-title">Panniantong/Agent-Reach（多平台 CLI）</h2>
+        <h2 class="card-title">SandAI-org/MAGI-2（482B 开源音视频模型）</h2>
       </div>
-      <p class="detail"><strong>发生了什么：</strong>开源 Agent 联网工具，覆盖 14 个渠道且装完即用 5 个。</p><p class="detail"><strong>为什么值得看：</strong>一键接入 Claude Code、Codex、Cursor 等读取 B站/YouTube/GitHub/Reddit 内容，且独立文件夹统一管理登录态。</p>
-      <div class="card-foot"><a class="source-btn" href="https://github.com/Panniantong/agent-reach" target="_blank" rel="noopener">原文链接 ↗</a></div>
+      <p class="detail"><strong>发生了什么：</strong>开源权重与纯 PyTorch 推理代码，含独立 TurboVAED 解码器。</p><p class="detail"><strong>为什么值得看：</strong>提供完整端到端音视频生成开源栈，适合需要自托管多模态生成流水线的 Python 开发者研究与二次集成。</p>
+      <div class="card-foot"><a class="source-btn" href="https://github.com/SandAI-org/MAGI-2" target="_blank" rel="noopener">原文链接 ↗</a></div>
     </article>
     <article class="card" data-tag="开源项目">
       <div class="card-head">
         <span class="badge tag-oss">开源项目</span>
-        <h2 class="card-title">vLLM v0.36.0（兼容 Anthropic API）</h2>
+        <h2 class="card-title">2026 年度 GitHub 标志性 AI 开源仓库盘点</h2>
       </div>
-      <p class="detail"><strong>发生了什么：</strong>新增 Qwen4 MoE 与 Rust 版 /v1/messages 接口。</p><p class="detail"><strong>为什么值得看：</strong>Hopper 架构接入 FlashAttention 4 FP8 KV 缓存，Triton 采样提速约 3 倍，可直接对接 Claude 客户端。</p>
-      <div class="card-foot"><a class="source-btn" href="https://github.com/vllm-project/vllm/releases" target="_blank" rel="noopener">原文链接 ↗</a></div>
+      <p class="detail"><strong>发生了什么：</strong>汇总 REA、Matt Pocock Skills、DeepSeek Harness 等。</p><p class="detail"><strong>为什么值得看：</strong>REA 通过 MCP 把 Coding Agent 接入 Ghidra 或 IDA 逆向工具，DeepSeek Harness 与 Skills 仓库也值得自建参考。</p>
+      <div class="card-foot"><a class="source-btn" href="https://www.kdnuggets.com/the-10-github-repositories-that-defined-2026-and-are-still-worth-starring" target="_blank" rel="noopener">原文链接 ↗</a></div>
     </article>
     <article class="card" data-tag="模型更新">
       <div class="card-head">
         <span class="badge tag-model">模型更新</span>
-        <h2 class="card-title">Google Flow Agent 60 秒视频早期体验</h2>
+        <h2 class="card-title">inclusionAI/LLaDA3.0-Live（全双工语音模型）</h2>
       </div>
-      <p class="detail"><strong>发生了什么：</strong>单对话线程内完成分镜规划、配音配乐与多镜头剪辑。</p><p class="detail"><strong>为什么值得看：</strong>新增 Standard 与 Deep Thinking 双模式做跨镜头全局编排，适合无专职剪辑的小团队快速产出产品宣传短片。</p>
-      <div class="card-foot"><a class="source-btn" href="https://emergent.sh/news/google-flow-agent-60-second-video-early-access" target="_blank" rel="noopener">原文链接 ↗</a></div>
+      <p class="detail"><strong>发生了什么：</strong>开源中英全双工语音 MoE（7.9B/1.3B 激活），990ms 续说。</p><p class="detail"><strong>为什么值得看：</strong>AA 对话动态得分 94.3，被打断后 990ms 即可恢复表达并支持实时任务委派，非常适合搭建低延迟语音 Agent 前端。</p>
+      <div class="card-foot"><a class="source-btn" href="https://huggingface.co/inclusionAI/LLaDA3.0-Live" target="_blank" rel="noopener">原文链接 ↗</a></div>
     </article></main>
     <footer>
       <a href="archive.html">← 查看往期日报归档</a>
