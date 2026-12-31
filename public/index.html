@@ -6,11 +6,11 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <meta property="og:title" content="AI 开发者日报（2026-12-30）">
-  <meta property="og:description" content="FastAPI 内置 MCP 支持（集成 FastMCP） / LiteLLM 网关主密钥被盗事件复盘（React2Shell） / Expo MCP Server 云端模拟器指南">
+  <meta property="og:title" content="AI 开发者日报（2026-12-31）">
+  <meta property="og:description" content="如何从零搭建 AI Coding Agent（MCP Cockpit 实战） / GitHub Copilot 企业治理与默认计费变更 / Roque（多 Coding Agent 无缝切换桌面端）">
   <meta property="og:type" content="article">
-  <meta property="og:url" content="https://ai.130724.xyz/2026-12-30.html">
-  <title>AI 开发者日报（2026-12-30）</title>
+  <meta property="og:url" content="https://ai.130724.xyz/2026-12-31.html">
+  <title>AI 开发者日报（2026-12-31）</title>
   <style>
   :root {
     --bg: #f3f4f6; --card-bg: #ffffff; --text: #111827; --sub: #4b5563;
@@ -77,7 +77,7 @@
 <body>
   <div class="container">
     <header>
-      <h1>AI 开发者日报（2026-12-30）</h1>
+      <h1>AI 开发者日报（2026-12-31）</h1>
       <div class="meta">聚焦 AI 工具、开源项目与模型更新 · 共 7 条精选</div>
     </header>
     <nav class="filters"><button class="filter-btn active" data-filter="all">全部</button><button class="filter-btn" data-filter="Agent 架构">Agent 架构</button><button class="filter-btn" data-filter="AI 工具">AI 工具</button><button class="filter-btn" data-filter="开源项目">开源项目</button><button class="filter-btn" data-filter="模型更新">模型更新</button></nav>
@@ -85,58 +85,58 @@
     <article class="card" data-tag="Agent 架构">
       <div class="card-head">
         <span class="badge tag-agent">Agent 架构</span>
-        <h2 class="card-title">FastAPI 内置 MCP 支持（集成 FastMCP）</h2>
+        <h2 class="card-title">如何从零搭建 AI Coding Agent（MCP Cockpit 实战）</h2>
       </div>
-      <p class="detail"><strong>发生了什么：</strong>装 mcp 扩展并用 @mcp.tool 即可把接口暴露给 Agent。</p><p class="detail"><strong>为什么值得看：</strong>自建个人或企业 Agent 工具层时，可直接复用现有 FastAPI 路由与 FastMCP 鉴权体系，省去单独维护 MCP 服务进程。</p>
-      <div class="card-foot"><a class="source-btn" href="https://fastapi.tiangolo.com/tutorial/mcp/" target="_blank" rel="noopener">原文链接 ↗</a></div>
+      <p class="detail"><strong>发生了什么：</strong>系统拆解 Coding Agent 循环、工具、沙盒与护栏构建步骤。</p><p class="detail"><strong>为什么值得看：</strong>自建个人或 Coding Agent 时，可对照其中的工具权限边界、测试闭环与沙盒隔离架构查漏补缺。</p>
+      <div class="card-foot"><a class="source-btn" href="https://emergent.sh/learn/how-to-build-an-ai-coding-agent" target="_blank" rel="noopener">原文链接 ↗</a></div>
     </article>
     <article class="card" data-tag="Agent 架构">
       <div class="card-head">
         <span class="badge tag-agent">Agent 架构</span>
-        <h2 class="card-title">LiteLLM 网关主密钥被盗事件复盘（React2Shell）</h2>
+        <h2 class="card-title">GitHub Copilot 企业治理与默认计费变更</h2>
       </div>
-      <p class="detail"><strong>发生了什么：</strong>攻击者借 Next.js 漏洞窃取环境变量主密钥并伪造百万额度。</p><p class="detail"><strong>为什么值得看：</strong>警示自建 Agent 网关切勿把 Master Key 与 Salt 混用或直接暴露在应用环境变量中，并及时排查 LiteLLM SQL 注入补丁。</p>
-      <div class="card-foot"><a class="source-btn" href="https://thehackernews.com/2026/12/react2shell-attacker-steals-litellm.html" target="_blank" rel="noopener">原文链接 ↗</a></div>
+      <p class="detail"><strong>发生了什么：</strong>12 月 30 日起代码审查默认改由组织付费，新模型自动启用。</p><p class="detail"><strong>为什么值得看：</strong>提示团队或自建 Agent 平台必须显式配置模型白名单、审查算力档位与预算上限，避免默认策略悄悄放大开销。</p>
+      <div class="card-foot"><a class="source-btn" href="https://www.moring.ai/blogs/github-copilot-admin-changes-december-2026/" target="_blank" rel="noopener">原文链接 ↗</a></div>
     </article>
     <article class="card" data-tag="AI 工具">
       <div class="card-head">
         <span class="badge tag-tool">AI 工具</span>
-        <h2 class="card-title">Expo MCP Server 云端模拟器指南</h2>
+        <h2 class="card-title">Roque（多 Coding Agent 无缝切换桌面端）</h2>
       </div>
-      <p class="detail"><strong>发生了什么：</strong>免安装远程 MCP 接入云端 iOS/Android 模拟器与 EAS Build。</p><p class="detail"><strong>为什么值得看：</strong>支持 OAuth 鉴权且无需本地安装重型模拟器，适合移动端开发用云端 Coding Agent 做构建与自动化界面验证。</p>
-      <div class="card-foot"><a class="source-btn" href="https://www.testmuai.com/blog/expo-mcp/" target="_blank" rel="noopener">原文链接 ↗</a></div>
+      <p class="detail"><strong>发生了什么：</strong>跨平台工作区，运行 Claude Code 等并在切换时保留上下文。</p><p class="detail"><strong>为什么值得看：</strong>支持 macOS/Windows/Linux 免费使用，可在任务中途切 Agent、拆分子任务并统一审查改动。</p>
+      <div class="card-foot"><a class="source-btn" href="https://devhunt.org/news/2026-12-30" target="_blank" rel="noopener">原文链接 ↗</a></div>
     </article>
     <article class="card" data-tag="AI 工具">
       <div class="card-head">
         <span class="badge tag-tool">AI 工具</span>
-        <h2 class="card-title">OpenSSH 10.7 发布（AI 辅助发现漏洞修复）</h2>
+        <h2 class="card-title">Google Jules 关停提醒与 12 款替代平台对比</h2>
       </div>
-      <p class="detail"><strong>发生了什么：</strong>修复多项漏洞并预告弃用压缩、旧密钥交换算法与 scp -R。</p><p class="detail"><strong>为什么值得看：</strong>本次多处 bug 由 AI 工具辅助检出，同时明确后量子加密迁移路线，建议运维自托管服务器与开发机关注升级节奏。</p>
-      <div class="card-foot"><a class="source-btn" href="https://devhunt.org/news/2026-12-29" target="_blank" rel="noopener">原文链接 ↗</a></div>
+      <p class="detail"><strong>发生了什么：</strong>Google 编程 Agent Jules 定于 12 月 31 日关停。</p><p class="detail"><strong>为什么值得看：</strong>曾用 Jules 的团队需及时导出数据并切换替代方案，文内横向对比了 12 款主流开发 Agent 平台。</p>
+      <div class="card-foot"><a class="source-btn" href="https://beevr.ai/blog/ai-dev-agent-platforms-2026" target="_blank" rel="noopener">原文链接 ↗</a></div>
     </article>
     <article class="card" data-tag="开源项目">
       <div class="card-head">
         <span class="badge tag-oss">开源项目</span>
-        <h2 class="card-title">SandAI-org/MAGI-2（482B 开源音视频模型）</h2>
+        <h2 class="card-title">Kanti Tiny（254 KB 开源端侧/WASM 英语 TTS）</h2>
       </div>
-      <p class="detail"><strong>发生了什么：</strong>开源权重与纯 PyTorch 推理代码，含独立 TurboVAED 解码器。</p><p class="detail"><strong>为什么值得看：</strong>提供完整端到端音视频生成开源栈，适合需要自托管多模态生成流水线的 Python 开发者研究与二次集成。</p>
-      <div class="card-foot"><a class="source-btn" href="https://github.com/SandAI-org/MAGI-2" target="_blank" rel="noopener">原文链接 ↗</a></div>
+      <p class="detail"><strong>发生了什么：</strong>开源 254 KB 英语 TTS，纯 C99 引擎支持浏览器 WASM。</p><p class="detail"><strong>为什么值得看：</strong>Apache-2.0 协议免 ONNX 依赖，npm 即可流式接入前端离线朗读，在 ESP32-P4 上实测 2 倍实时速度。</p>
+      <div class="card-foot"><a class="source-btn" href="https://kantiai.com/" target="_blank" rel="noopener">原文链接 ↗</a></div>
     </article>
     <article class="card" data-tag="开源项目">
       <div class="card-head">
         <span class="badge tag-oss">开源项目</span>
-        <h2 class="card-title">2026 年度 GitHub 标志性 AI 开源仓库盘点</h2>
+        <h2 class="card-title">GitHub 官方 2026 编程 Agent 与 Git 底层精选</h2>
       </div>
-      <p class="detail"><strong>发生了什么：</strong>汇总 REA、Matt Pocock Skills、DeepSeek Harness 等。</p><p class="detail"><strong>为什么值得看：</strong>REA 通过 MCP 把 Coding Agent 接入 Ghidra 或 IDA 逆向工具，DeepSeek Harness 与 Skills 仓库也值得自建参考。</p>
-      <div class="card-foot"><a class="source-btn" href="https://www.kdnuggets.com/the-10-github-repositories-that-defined-2026-and-are-still-worth-starring" target="_blank" rel="noopener">原文链接 ↗</a></div>
+      <p class="detail"><strong>发生了什么：</strong>GitHub 官方盘点 2026 编程 Agent、自动化与 Git 底层文章。</p><p class="detail"><strong>为什么值得看：</strong>集中回顾今年代码 Agent 工作流与仓库自动化核心实践，适合年底查漏补缺与工程复盘。</p>
+      <div class="card-foot"><a class="source-btn" href="https://blog.github.com/ai-and-ml/generative-ai/coding-agents-automation-and-git-under-the-hood-top-blog-posts-of-2026/" target="_blank" rel="noopener">原文链接 ↗</a></div>
     </article>
     <article class="card" data-tag="模型更新">
       <div class="card-head">
         <span class="badge tag-model">模型更新</span>
-        <h2 class="card-title">inclusionAI/LLaDA3.0-Live（全双工语音模型）</h2>
+        <h2 class="card-title">Alibaba Qwen-Image-3.5（长链路图像编辑）</h2>
       </div>
-      <p class="detail"><strong>发生了什么：</strong>开源中英全双工语音 MoE（7.9B/1.3B 激活），990ms 续说。</p><p class="detail"><strong>为什么值得看：</strong>AA 对话动态得分 94.3，被打断后 990ms 即可恢复表达并支持实时任务委派，非常适合搭建低延迟语音 Agent 前端。</p>
-      <div class="card-foot"><a class="source-btn" href="https://huggingface.co/inclusionAI/LLaDA3.0-Live" target="_blank" rel="noopener">原文链接 ↗</a></div>
+      <p class="detail"><strong>发生了什么：</strong>阿里发布 Qwen-Image-3.5，主攻长链路多轮图像生成与编辑。</p><p class="detail"><strong>为什么值得看：</strong>已上线 QwenCloud 与阿里云百炼 Model Studio，适合多步改图、素材一致迭代等视觉 Agent 工具链。</p>
+      <div class="card-foot"><a class="source-btn" href="https://emergent.sh/news/qwen-image-3-5-long-edit-chains" target="_blank" rel="noopener">原文链接 ↗</a></div>
     </article></main>
     <footer>
       <a href="archive.html">← 查看往期日报归档</a>
