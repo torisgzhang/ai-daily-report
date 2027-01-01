@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <meta property="og:title" content="AI 开发者日报（2027-01-01）">
+  <meta property="og:description" content="AMD vllm-sr/mobius-1-flash（开源循环决策模型） / xraymemory/shrooms.md（Claude Code 破循环 Skill） / Outpost（本地 macOS AI Agent 环境审计工具）">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ai.130724.xyz/2027-01-01.html">
+  <title>AI 开发者日报（2027-01-01）</title>
+  <style>
+  :root {
+    --bg: #f3f4f6; --card-bg: #ffffff; --text: #111827; --sub: #4b5563;
+    --border: #e5e7eb; --accent: #2563eb; --btn-bg: #eff6ff; --btn-text: #1d4ed8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f172a; --card-bg: #1e293b; --text: #f1f5f9; --sub: #cbd5e1;
+      --border: #334155; --accent: #60a5fa; --btn-bg: #1e3a8a; --btn-text: #bfdbfe;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 16px; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", sans-serif;
+    font-size: 15px; line-height: 1.65;
+  }
+  .container { max-width: 680px; margin: 0 auto; }
+  header { margin-bottom: 16px; }
+  h1 { font-size: 1.35rem; margin: 0 0 6px; letter-spacing: -0.02em; }
+  .meta { font-size: 0.85rem; color: var(--sub); }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 18px; }
+  .filter-btn {
+    border: 1px solid var(--border); background: var(--card-bg); color: var(--sub);
+    padding: 5px 12px; border-radius: 999px; font-size: 0.85rem; cursor: pointer;
+  }
+  .filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .card {
+    background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px;
+    padding: 16px; margin-bottom: 12px; box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+  }
+  .card-head { margin-bottom: 8px; }
+  .badge {
+    display: inline-block; font-size: 0.72rem; font-weight: 600;
+    padding: 2px 8px; border-radius: 6px; margin-bottom: 6px;
+  }
+  .tag-tool { background: #dbeafe; color: #1e40af; }
+  .tag-oss { background: #dcfce7; color: #166534; }
+  .tag-model { background: #f3e8ff; color: #6b21a8; }
+  .tag-agent { background: #ffedd5; color: #9a3412; }
+  .tag-default { background: #e5e7eb; color: #374151; }
+  .card-title { font-size: 1.05rem; margin: 0; line-height: 1.4; }
+  .detail { margin: 6px 0; color: var(--sub); font-size: 0.94rem; word-break: break-word; }
+  .detail strong { color: var(--text); font-weight: 600; }
+  .card-foot { margin-top: 12px; }
+  .source-btn {
+    display: inline-block; background: var(--btn-bg); color: var(--btn-text);
+    text-decoration: none; font-size: 0.84rem; font-weight: 600;
+    padding: 5px 12px; border-radius: 8px;
+  }
+  footer { text-align: center; margin: 28px 0 16px; font-size: 0.88rem; color: var(--sub); }
+  footer a { color: var(--accent); text-decoration: none; font-weight: 500; }
+  .archive-list { list-style: none; padding: 0; margin: 0; }
+  .archive-list li {
+    background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px;
+    margin-bottom: 10px;
+  }
+  .archive-list a {
+    display: flex; justify-content: space-between; padding: 14px 16px;
+    color: var(--text); text-decoration: none; font-weight: 500;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>AI 开发者日报（2027-01-01）</h1>
+      <div class="meta">聚焦 AI 工具、开源项目与模型更新 · 共 7 条精选</div>
+    </header>
+    <nav class="filters"><button class="filter-btn active" data-filter="all">全部</button><button class="filter-btn" data-filter="Agent 架构">Agent 架构</button><button class="filter-btn" data-filter="AI 工具">AI 工具</button><button class="filter-btn" data-filter="开源项目">开源项目</button><button class="filter-btn" data-filter="模型更新">模型更新</button></nav>
+    <main id="list">
+    <article class="card" data-tag="Agent 架构">
+      <div class="card-head">
+        <span class="badge tag-agent">Agent 架构</span>
+        <h2 class="card-title">AMD vllm-sr/mobius-1-flash（开源循环决策模型）</h2>
+      </div>
+      <p class="detail"><strong>发生了什么：</strong>开源 8B 循环决策模型，64 题并发仅 222ms，INT4 占 6.4 GiB。</p><p class="detail"><strong>为什么值得看：</strong>只输出结构化答案与置信概率，Decision Bench 达 93.1% 超 Claude Sonnet 5；自建 Agent 可用它低成本做路由、校验与门禁判断。</p>
+      <div class="card-foot"><a class="source-btn" href="https://huggingface.co/vllm-sr/mobius-1-flash" target="_blank" rel="noopener">原文链接 ↗</a></div>
+    </article>
+    <article class="card" data-tag="Agent 架构">
+      <div class="card-head">
+        <span class="badge tag-agent">Agent 架构</span>
+        <h2 class="card-title">xraymemory/shrooms.md（Claude Code 破循环 Skill）</h2>
+      </div>
+      <p class="detail"><strong>发生了什么：</strong>MIT 开源 Skill，通过上下文重构帮 Agent 跳出思维死循环。</p><p class="detail"><strong>为什么值得看：</strong>启发自建个人或 Coding Agent 在卡死或重复试错时引入显式上下文重置机制，比无限追加报错日志更有效。</p>
+      <div class="card-foot"><a class="source-btn" href="https://github.com/xraymemory/shrooms.md" target="_blank" rel="noopener">原文链接 ↗</a></div>
+    </article>
+    <article class="card" data-tag="AI 工具">
+      <div class="card-head">
+        <span class="badge tag-tool">AI 工具</span>
+        <h2 class="card-title">Outpost（本地 macOS AI Agent 环境审计工具）</h2>
+      </div>
+      <p class="detail"><strong>发生了什么：</strong>免费开源，本地扫描已装软件、AI Agent、服务配置与监听端口。</p><p class="detail"><strong>为什么值得看：</strong>免账号免管理员权限且可联动 Coding Agent 排查异常，适合开发机常驻多个本地 Agent 时做安全自检。</p>
+      <div class="card-foot"><a class="source-btn" href="https://devhunt.org/news/2026-12-31" target="_blank" rel="noopener">原文链接 ↗</a></div>
+    </article>
+    <article class="card" data-tag="开源项目">
+      <div class="card-head">
+        <span class="badge tag-oss">开源项目</span>
+        <h2 class="card-title">yushui2022/Moltskin-Browser（MIT 防关联指纹浏览器）</h2>
+      </div>
+      <p class="detail"><strong>发生了什么：</strong>基于自研补丁 Chromium 159，按窗口物理隔离指纹与代理。</p><p class="detail"><strong>为什么值得看：</strong>纯本地运行无云端依赖，支持多账号隔离与 AI Agent 操控，适合自建浏览器自动化工作流时防串号与风控。</p>
+      <div class="card-foot"><a class="source-btn" href="https://github.com/yushui2022/Moltskin-Browser" target="_blank" rel="noopener">原文链接 ↗</a></div>
+    </article>
+    <article class="card" data-tag="开源项目">
+      <div class="card-head">
+        <span class="badge tag-oss">开源项目</span>
+        <h2 class="card-title">Unute（AI 辅助证明的 Coq 验证 Wasm 编译器）</h2>
+      </div>
+      <p class="detail"><strong>发生了什么：</strong>用 Agent 编写 Coq/Rocq 形式化证明，性能持平 wasm2c。</p><p class="detail"><strong>为什么值得看：</strong>证明了人类写规范与定理加 Agent 写证明的工程可行性，同时为沙盒隔离不可信 Wasm 插件提供更强安全底座。</p>
+      <div class="card-foot"><a class="source-btn" href="https://arxiv.org/abs/2612.42643" target="_blank" rel="noopener">原文链接 ↗</a></div>
+    </article>
+    <article class="card" data-tag="模型更新">
+      <div class="card-head">
+        <span class="badge tag-model">模型更新</span>
+        <h2 class="card-title">Gemini 3.8 Flash（2027 年 1 月 1 日正式恢复原价）</h2>
+      </div>
+      <p class="detail"><strong>发生了什么：</strong>首日尝鲜价到期，输入 $1.50/M、输出 $7.50/M token。</p><p class="detail"><strong>为什么值得看：</strong>同期 Gemini 3.6 Flash 上下文缓存存储费（$1.00/M token/小时）今日生效，调用 API 的 Agent 需核对预算。</p>
+      <div class="card-foot"><a class="source-btn" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/3-8-flash-and-3-8-flash-cyber/" target="_blank" rel="noopener">原文链接 ↗</a></div>
+    </article>
+    <article class="card" data-tag="模型更新">
+      <div class="card-head">
+        <span class="badge tag-model">模型更新</span>
+        <h2 class="card-title">Numa Agent Harness 在野探测 Halo2Shell 复盘</h2>
+      </div>
+      <p class="detail"><strong>发生了什么：</strong>威胁情报披露 AI Agent 早于公开披露 24 天探测漏洞。</p><p class="detail"><strong>为什么值得看：</strong>印证自主安全与攻击类 Agent 框架已具备实战前置探测能力，自托管 API 与工单系统需收紧暴露面并加强异常速率限制。</p>
+      <div class="card-foot"><a class="source-btn" href="https://aiweekly.co/ai-news-today/edition/2026-12-31" target="_blank" rel="noopener">原文链接 ↗</a></div>
+    </article></main>
+    <footer>
+      <a href="archive.html">← 查看往期日报归档</a>
+    </footer>
+  </div>
+  <script>
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        document.querySelectorAll('.card').forEach(card => {
+          card.style.display = (filter === 'all' || card.dataset.tag === filter) ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>
